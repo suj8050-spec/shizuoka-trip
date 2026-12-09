@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/leaflet.css">
 <style>
 /* 후지산 남색 + 시즈오카 찻잎 초록. 세로 타임라인, 장소마다 지도 버튼 */
 :root{
@@ -69,6 +70,27 @@ header p{margin:0;color:var(--hero-sub);font-size:14px}
 .store.fm{--c:#2e9e63}.store.ls{--c:#3b78d8}.store.se{--c:#e0642f}
 .pick{margin-top:6px;min-height:40px;border-radius:10px;border:1px solid var(--tea);background:transparent;color:var(--tea);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
 .pick[aria-pressed="true"]{background:var(--tea);color:var(--bg)}
+.map{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line)}
+.map .land{fill:var(--tea-bg)} .map .sea{fill:color-mix(in srgb,var(--fuji) 22%,var(--card))}
+.map .mtn{fill:var(--mt)} .map .cap{fill:var(--snow)}
+.map .edge{fill:none;stroke:var(--warn);stroke-width:3.5;stroke-linecap:round}
+.map .edge.dash{stroke-dasharray:7 7}
+.map .arrow{fill:var(--warn)}
+.map .node{fill:var(--fuji)}
+.map .nt{fill:var(--bg);font:700 15px var(--sans);text-anchor:middle;dominant-baseline:central}
+.map .lbl,.map .elbl,.map .fz{paint-order:stroke;stroke:var(--tea-bg);stroke-width:4;stroke-linejoin:round}
+.map .lbl{font:700 15px var(--sans);fill:var(--ink)}
+.map .elbl{font:500 13.5px var(--sans);fill:var(--warn);text-anchor:middle}
+.map .fz{font:500 13px var(--sans);fill:var(--sub);text-anchor:middle}
+.maplegend{margin:0;padding-left:0;list-style:none;display:grid;gap:4px;font-size:13.5px;color:var(--sub)}
+.maplegend b{display:inline-block;min-width:22px;color:var(--fuji)}
+.mapnote{margin:0;font-size:12.5px;color:var(--sub)}
+.mapfig{margin:0;display:flex;flex-direction:column;gap:8px}
+.mapt{font-weight:700;font-size:14px;color:var(--fuji)}
+.mapbox{display:flex;flex-direction:column;gap:10px}
+.mapbox [hidden]{display:none}
+.mapbox .pg,.mapbox .ps{display:flex;flex-direction:column;gap:10px}
+.gframe{width:100%;height:380px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .mylist{display:flex;flex-direction:column;gap:6px}
 .mylist b{font-size:15px}
 .mylist ul{margin:0;padding-left:18px;font-size:14px}
@@ -116,6 +138,16 @@ details .tips{padding-bottom:12px}
 .shop .btn{flex:0 0 auto}
 footer{max-width:640px;margin:0 auto;padding:0 16px 40px;color:var(--sub);font-size:13px}
 @media (max-width:380px){.stop{grid-template-columns:52px 1fr;gap:8px}}
+
+.live{max-width:640px;margin:0 auto;height:34vh;min-height:200px;max-height:320px;border-radius:0 0 14px 14px;overflow:hidden;border:1px solid var(--line);border-top:0}
+.live[hidden]{display:none}
+.pin{width:30px;height:30px;border-radius:50%;background:var(--fuji);color:var(--bg);border:3px solid #fff;display:flex;align-items:center;justify-content:center;font:700 13px var(--sans);box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.pin.on{background:var(--warn);color:#fff;transform:scale(1.25)}
+.leaflet-container{font-family:var(--sans)}
+.time{display:flex;flex-direction:column;align-items:flex-end}
+.time .num{margin-top:6px;width:24px;height:24px;border-radius:50%;background:var(--fuji);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.card[data-ll]{cursor:pointer}
+.card.sel{border-color:var(--warn);box-shadow:0 0 0 1px var(--warn)}
 </style>
 </head>
 <body>
@@ -138,10 +170,11 @@ footer{max-width:640px;margin:0 auto;padding:0 16px 40px;color:var(--sub);font-s
     </svg>
   </div>
 </header>
-<nav><div class="in" id="nav"></div></nav>
+<nav><div class="in" id="nav"></div><div class="live" id="livemap" hidden></div></nav>
 <main id="app"></main>
 <footer>영업시간, 버스 시간표, 주차 요금은 출발 전에 한 번 더 확인하세요. 지도 버튼이 안 열리면 "복사"를 눌러 구글맵 검색창에 붙여넣으세요. 카카오톡 안에서 열었다면 사파리나 크롬으로 다시 열어 보세요.</footer>
 
+<script src="vendor/leaflet.js"></script>
 <script>
 const e = encodeURIComponent;
 const M = q => 'https://www.google.com/maps/search/?api=1&query=' + e(q);
@@ -173,11 +206,10 @@ const days = [
     extra: 'oden' },
   { id: 'd2', nav: '12/13', title: '12/13 (일)', sub: '시라이토 폭포 · 타누키 호수',
     route: '시즈오카 → 시라이토 폭포(점심) → 타누키 호수(일몰) → 후지시 호텔',
-    drive: {label: '렌터카 전체 경로 열기', href: D('ORIXレンタカー 静岡駅前店', 'ホテル西村 静岡県富士市永田町1丁目149', ['白糸の滝 観光駐車場', '田貫湖 駐車場 静岡県富士宮市猪之頭634'])},
     stops: [
       { t: '~8:30', h: 'KOKO HOTEL 체크아웃', n: '짐은 렌터카에 실어요', b: [m('호텔', 'KOKO HOTEL 静岡 静岡県静岡市葵区七間町11-1')] },
       { t: '~9:00', h: '스타벅스 테이크아웃', n: 'Miyukicho 20 2階, 〒420-0857 · 호텔에서 도보 약 5~8분', b: [m('스타벅스', 'Starbucks Miyukicho 20 Aoi Ward Shizuoka 420-0857')] },
-      { t: '9:50', h: 'ORIX 렌터카 시즈오카 에키마에점', n: '10시까지. 한국 면허증과 국제운전면허증을 같이 지참하세요.', b: [m('렌터카', 'ORIXレンタカー 静岡駅前店')] },
+      { t: '9:50', h: 'ORIX 렌터카 시즈오카 에키마에점', n: '10시까지. 한국 면허증과 국제운전면허증을 같이 지참하세요.', b: [m('렌터카', '11-10 Miyukicho, Aoi Ward, Shizuoka, 420-0857')] },
       { t: '10:15', h: '출발 → 시라이토 폭포', n: '약 1시간 30분, 도메이 고속 후지 IC 경유', b: [] },
       { t: '11:45', h: '시라이토 폭포 주차장', n: '', b: [p('1) Shiraito Falls Parking', 'Shiraito Falls Parking, Kamiide, Fujinomiya, Shizuoka 418-0103'), p('2) 白糸の滝 (227 Kamiide)', '白糸の滝 227 Kamiide, Fujinomiya, Shizuoka 418-0103')] },
       { t: '12:00', h: '점심: Hiraishiya (平石屋)', n: '주차장에서 도보 약 4분 · 266-7 Kamiide, Fujinomiya 418-0103 · 9~15시, 불규칙 휴무, 전화 0544-54-0068. 전용 주차장은 없어요.', tag: ['warn', '15시 마감'], b: [m('식당', '平石屋 富士宮市上井出266-7')] },
@@ -189,7 +221,6 @@ const days = [
     ] },
   { id: 'd3', nav: '12/14', title: '12/14 (월)', sub: '꿈의 대교 · 오이시 공원 · 야마나카호',
     route: '꿈의 대교 → 가와구치코 → 야마나카호 → 시즈오카 반납',
-    drive: {label: '렌터카 전체 경로 열기', href: D('ホテル西村 静岡県富士市永田町1丁目149', 'ORIXレンタカー 静岡駅前店', ['富士山夢の大橋 駐車場 静岡県富士市蓼原786-24', '大石公園 山梨県南都留郡富士河口湖町大石2585', '長池親水公園 山梨県南都留郡山中湖村平野322-2'])},
     stops: [
       { t: '6:15', h: '꿈의 대교 일출', n: '일출 약 6:40. 다리 아래 무료 주차장은 약 17대라 6시 전에 도착하세요. 〒416-0931 富士市蓼原786-24', tag: ['warn', '주차 17대'], b: [m('꿈의 대교', '富士山夢の大橋 静岡県富士市蓼原'), p('무료 주차장', '静岡県富士市蓼原786-24')] },
       { t: '7:30', h: '호텔 복귀, 아침, 체크아웃', n: '', b: [m('호텔', 'ホテル西村 静岡県富士市永田町1丁目149')] },
@@ -199,18 +230,16 @@ const days = [
       { t: '12:30', h: '야마나카호 백조', n: '약 80대. 山中湖村平野322-2. 백조 시기는 山中湖村観光課 0555-62-9977에 문의하세요.', tag: ['opt', '지연 시 생략'], b: [m('공원', '長池親水公園 山梨県南都留郡山中湖村平野322-2'), p('주차장', '長池親水公園 駐車場 山中湖村平野322-2')] },
       { t: '13:45', h: '출발 → 시즈오카', n: '약 2시간 15분', b: [] },
       { t: '~16:00', h: '주유 (만땅 반납)', n: '렌터카 영업소 근처 주유소', b: [m('주유소', '静岡駅 周辺 ガソリンスタンド')] },
-      { t: '17:15', h: 'ORIX 렌터카 반납', n: '18:00 마감. 이 일정에서 가장 중요한 시간이에요.', tag: ['warn', '18:00 마감'], b: [m('렌터카', 'ORIXレンタカー 静岡駅前店')] },
+      { t: '17:15', h: 'ORIX 렌터카 반납', n: '18:00 마감. 이 일정에서 가장 중요한 시간이에요.', tag: ['warn', '18:00 마감'], b: [m('렌터카', '11-10 Miyukicho, Aoi Ward, Shizuoka, 420-0857')] },
       { t: '18:00', h: 'Prezio Ekinan 체크인', n: '静岡県静岡市駿河区南町13-21 · 남쪽 출구 도보 약 2분', b: [m('호텔', 'しずてつホテルプレジオ静岡駅南 静岡県静岡市駿河区南町13-21')] },
       { t: '저녁', h: '돈키호테 静岡両替町店', n: '새벽 3시까지 영업. 저녁 식사 후 쇼핑하기 좋아요.', b: [m('돈키호테', 'ドン・キホーテ 静岡両替町店')] }
     ] },
   { id: 'd4', nav: '12/15', title: '12/15 (화)', sub: '출국',
-    route: '체크아웃 → 미호노 마츠바라 또는 백화점 쇼핑 → 공항버스 → 공항 → 19:00 비행',
+    route: '체크아웃 → 미호노 마츠바라 또는 백화점 쇼핑',
     stops: [
       { t: '~9:00', h: '체크아웃, 짐은 코인로커', n: '시즈오카역 코인로커', b: [m('시즈오카역', '静岡駅')] },
       { t: '9:00', h: '선택 A: 미호노 마츠바라', n: 'JR로 시미즈역 약 13분, 이후 버스. 오전이 후지산이 선명해요.', tag: ['opt', '선택'], b: [m('미호노 마츠바라', '三保松原'), m('시미즈역', '清水駅')] },
       { t: '9:00', h: '선택 B: 시내 백화점 쇼핑', n: '시즈오카역 주변에 모여 있어요. 영업 시작은 보통 10시예요.', tag: ['opt', '선택'], b: [m('시즈오카 파르코', '静岡パルコ'), m('시즈오카 이세탄', '静岡伊勢丹'), m('신시즈오카 세노바', '新静岡セノバ'), m('돈키호테 新静岡駅前店', 'ドン・キホーテ 新静岡駅前店 けやきプラザ')] },
-      { t: '~15:30', h: '시즈오카역 → 공항버스', n: '출발 시각은 공식 시간표를 확인하세요. 약 55~60분 소요.', tag: ['warn', '시간표 확인'], b: [m('시즈오카역', '静岡駅'), {label: '역→공항 경로', href: D('静岡駅', '富士山静岡空港', null, 'transit'), kind: 'sub'}] },
-      { t: '~16:30', h: '공항 도착, 체크인', n: '', b: [m('공항', '富士山静岡空港')] },
       { t: '19:00', h: '비행기 출발', n: '', b: [] }
     ] }
 ];
@@ -227,6 +256,33 @@ const cafes = [
   ['TAKIMOTOYA 카페', '시라이토 폭포 입구 근처, 11~16시, 목요일 휴무', 'TAKIMOTOYA SOUVENIR&CAFE 白糸の滝'],
   ['九十厨 富士店', '후지시 해산물 이자카야, 12/13 저녁 후보', '九十厨 富士店']
 ];
+
+const LIVE = !!window.L && (/(^|\.)github\.io$/.test(location.hostname) || location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.protocol === 'file:' || /[?&]live/.test(location.search));
+const COORD = {
+  'd1|후지산 시즈오카 공항 도착': [34.7965, 138.1841, 'far'], 'd1|공항버스 → 시즈오카역': [34.97179, 138.38899], 'd1|KOKO HOTEL 체크인': [34.97319, 138.38033],
+  'd1|아오바 오뎅거리': [34.97212, 138.38167], 'd1|세븐일레븐': [34.97174, 138.38257], 'd1|패밀리마트': [34.97249, 138.38078],
+  'd2|KOKO HOTEL 체크아웃': [34.97319, 138.38033], 'd2|스타벅스 테이크아웃': [34.97391, 138.38644], 'd2|ORIX 렌터카 시즈오카 에키마에점': [34.97355, 138.38939],
+  'd2|시라이토 폭포 주차장': [35.31346, 138.58773], 'd2|점심: Hiraishiya (平石屋)': [35.31355, 138.58828], 'd2|시라이토 폭포': [35.31299, 138.58722],
+  'd2|타누키 호수': [35.34017, 138.55544], 'd2|Hotel Nishimura 체크인': [35.16032, 138.677],
+  'd3|꿈의 대교 일출': [35.1523, 138.6763], 'd3|호텔 복귀, 아침, 체크아웃': [35.16032, 138.677], 'd3|오이시 공원': [35.5194, 138.7421],
+  'd3|가와구치코 점심 (호토)': [35.4986, 138.7683], 'd3|야마나카호 백조': [35.4270, 138.8714], 'd3|ORIX 렌터카 반납': [34.97355, 138.38939],
+  'd3|Prezio Ekinan 체크인': [34.970085, 138.39064], 'd3|돈키호테 静岡両替町店': [34.97266, 138.38438],
+  'd4|체크아웃, 짐은 코인로커': [34.97179, 138.38899], 'd4|선택 A: 미호노 마츠바라': [35.0015, 138.5176], 'd4|선택 B: 시내 백화점 쇼핑': [34.97272, 138.38562]
+};
+days.forEach(d => { let no = 0; d.stops.forEach(s => { const c = COORD[d.id + '|' + s.h]; if (c) { s.ll = c; s.no = ++no; } }); });
+const MAPIMG = {
+  d1: [['map-d1.jpg', '', ['시즈오카역 (공항버스 도착)', 'KOKO HOTEL 체크인', '아오바 오뎅거리', '세븐일레븐', '패밀리마트', '호텔로 복귀 (2번과 같은 곳)']]],
+  d2: [['map-d2.jpg', '', ['시즈오카역 앞: 호텔 체크아웃, 스타벅스, ORIX 수령', '시라이토 폭포: 주차, Hiraishiya 점심, 폭포', '타누키 호수: 산책, 일몰 직전 후지산', 'Hotel Nishimura 체크인 (후지시)']]],
+  d3: [['map-d3.jpg', '', ['꿈의 대교 일출, 호텔 아침, 체크아웃', '오이시 공원, 가와구치코 점심', '야마나카호 백조 (지연되면 생략)', '주유 후 ORIX 렌터카 반납 (18:00 마감), 이후 Prezio 체크인, 돈키호테']]],
+  d4: [['map-d4.jpg', '', ['시즈오카역. 파르코, 이세탄, 세노바는 도보권', '선택 A: 미호노 마츠바라 (점선)']]]
+};
+function mapSvg(id) {
+  const list = MAPIMG[id];
+  if (!list || LIVE) return '';
+  return list.map(m => `<figure class="mapfig"><img class="map" src="images/${m[0]}" alt="${id} ${m[1]}" loading="lazy">
+    <ol class="maplegend">${m[2].map((t, i) => `<li><b>${i + 1}</b>${t}</li>`).join('')}</ol></figure>`).join('') +
+    `<p class="mapnote">점 위치는 대략적이고, 선은 직선이라 실제 도로와 달라요. 지도 © OpenStreetMap contributors</p>`;
+}
 
 const nav = document.getElementById('nav');
 const app = document.getElementById('app');
@@ -245,11 +301,11 @@ let html = `<section id="stay"><h2>숙소</h2>` + stays.map(s => `
   <div class="btns">${link(M(s[3]), '지도 열기')}</div></div>`).join('') + `</section>`;
 
 days.forEach(d => {
-  html += `<section id="${d.id}"><h2>${d.title}<small>${d.sub}</small></h2><p class="route">${d.route}</p>`;
+  html += `<section id="${d.id}"><h2>${d.title}<small>${d.sub}</small></h2><p class="route">${d.route}</p>` + mapSvg(d.id);
   if (d.drive) html += `<div class="drive">${link(d.drive.href, d.drive.label)}</div>`;
   html += `<div class="tl">` + d.stops.map(s => `
-    <div class="stop"><div class="time">${s.t}</div>
-    <div class="card"><h3>${s.tag ? `<span class="tag ${s.tag[0]}">${s.tag[1]}</span>` : ''}${s.h}</h3>
+    <div class="stop"><div class="time">${s.t}${LIVE && s.no ? `<span class="num">${s.no}</span>` : ''}</div>
+    <div class="card"${LIVE && s.ll ? ` data-ll="${s.ll[0]},${s.ll[1]}" data-d="${d.id}" data-no="${s.no}"` : ''}><h3>${s.tag ? `<span class="tag ${s.tag[0]}">${s.tag[1]}</span>` : ''}${s.h}</h3>
     ${s.n ? `<p class="note">${s.n}</p>` : ''}
     ${s.b.length ? `<div class="btns">${s.b.map(btnHtml).join('')}</div>` : ''}</div></div>`).join('') + `</div>`;
   if (d.extra === 'oden') {
@@ -318,6 +374,16 @@ function renderShop() {
 app.innerHTML = html;
 renderShop();
 app.addEventListener('click', ev => {
+  const sb = ev.target.closest('.segbtn');
+  if (sb) {
+    const box = sb.closest('.mapbox'), v = sb.dataset.v;
+    box.querySelectorAll('.segbtn').forEach(b => b.setAttribute('aria-pressed', String(b === sb)));
+    box.querySelector('.pg').hidden = v !== 'g';
+    box.querySelector('.ps').hidden = v !== 's';
+    const f = box.querySelector('iframe');
+    if (v === 'g' && f.getAttribute('src') === 'about:blank') f.src = f.dataset.src;
+    return;
+  }
   const c = ev.target.closest('.chip');
   if (c) { filter = c.dataset.f; renderShop(); return; }
   const k = ev.target.closest('.pick');
@@ -334,6 +400,57 @@ app.addEventListener('click', ev => {
   const done = () => { const o = b.textContent; b.textContent = '완료'; setTimeout(() => { b.textContent = o; }, 1200); };
   try { navigator.clipboard.writeText(b.dataset.q).then(done, () => {}); } catch (err) {}
 });
+
+if (LIVE) {
+  const box = document.getElementById('livemap');
+  box.hidden = false;
+  const map = L.map(box, {zoomControl: false}).setView([35.1, 138.6], 9);
+  L.control.zoom({position: 'bottomright'}).addTo(map);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '© OpenStreetMap contributors'}).addTo(map);
+  const layer = L.layerGroup().addTo(map);
+  let markers = {}, curDay = null;
+  const setPad = () => { document.documentElement.style.scrollPaddingTop = (document.querySelector('nav').offsetHeight + 8) + 'px'; };
+  function showDay(id) {
+    if (curDay === id) return;
+    curDay = id; layer.clearLayers(); markers = {};
+    const d = days.find(x => x.id === id), line = [], fit = [];
+    d.stops.filter(s => s.ll).forEach(s => {
+      const mk = L.marker([s.ll[0], s.ll[1]], {icon: L.divIcon({className: '', html: `<div class="pin" id="pin-${id}-${s.no}">${s.no}</div>`, iconSize: [30, 30], iconAnchor: [15, 15]})}).addTo(layer);
+      mk.bindTooltip(s.h.replace(/^점심: /, ''), {direction: 'top', offset: [0, -16]});
+      mk.on('click', () => select(id, s.no, true));
+      markers[s.no] = {mk, s};
+      if (s.ll[2] !== 'far') { line.push([s.ll[0], s.ll[1]]); fit.push([s.ll[0], s.ll[1]]); }
+    });
+    if (line.length > 1) L.polyline(line, {color: '#d63c28', weight: 3, opacity: .85, dashArray: '6 8'}).addTo(layer);
+    if (fit.length) map.fitBounds(fit, {padding: [34, 34], maxZoom: 15});
+  }
+  function select(id, no, scroll) {
+    showDay(id);
+    document.querySelectorAll('.pin.on').forEach(p => p.classList.remove('on'));
+    document.querySelectorAll('.card.sel').forEach(c => c.classList.remove('sel'));
+    const o = markers[no];
+    if (!o) return;
+    const pin = document.getElementById(`pin-${id}-${no}`); if (pin) pin.classList.add('on');
+    const card = document.querySelector(`.card[data-d="${id}"][data-no="${no}"]`); if (card) { card.classList.add('sel'); if (scroll) card.scrollIntoView({block: 'center', behavior: 'smooth'}); }
+    map.flyTo(o.mk.getLatLng(), Math.max(map.getZoom(), 15), {duration: .7});
+    o.mk.openTooltip();
+  }
+  function onScroll() {
+    const off = document.querySelector('nav').offsetHeight + 60;
+    let cur = days[0].id;
+    days.forEach(d => { if (document.getElementById(d.id).getBoundingClientRect().top <= off) cur = d.id; });
+    showDay(cur);
+  }
+  let tick = false;
+  window.addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; onScroll(); }); } }, {passive: true});
+  app.addEventListener('click', ev => {
+    if (ev.target.closest('a,button,summary')) return;
+    const c = ev.target.closest('.card[data-ll]');
+    if (c) select(c.dataset.d, Number(c.dataset.no), false);
+  });
+  setPad(); window.addEventListener('resize', () => { setPad(); map.invalidateSize(); });
+  showDay('d1'); setTimeout(() => { map.invalidateSize(); setPad(); }, 200);
+}
 </script>
 </body>
 </html>
