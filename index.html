@@ -404,9 +404,9 @@ app.addEventListener('click', ev => {
 if (LIVE) {
   const box = document.getElementById('livemap');
   box.hidden = false;
-  const map = L.map(box, {zoomControl: false}).setView([35.1, 138.6], 9);
+  const map = L.map(box, {zoomControl: false, zoomAnimation: true, fadeAnimation: false, markerZoomAnimation: false, preferCanvas: true}).setView([35.1, 138.6], 9);
   L.control.zoom({position: 'bottomright'}).addTo(map);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '© OpenStreetMap contributors'}).addTo(map);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, updateWhenIdle: false, keepBuffer: 4, attribution: '© OpenStreetMap contributors'}).addTo(map);
   const layer = L.layerGroup().addTo(map);
   let markers = {}, curDay = null;
   const setPad = () => { document.documentElement.style.scrollPaddingTop = (document.querySelector('nav').offsetHeight + 8) + 'px'; };
@@ -431,8 +431,10 @@ if (LIVE) {
     const o = markers[no];
     if (!o) return;
     const pin = document.getElementById(`pin-${id}-${no}`); if (pin) pin.classList.add('on');
-    const card = document.querySelector(`.card[data-d="${id}"][data-no="${no}"]`); if (card) { card.classList.add('sel'); if (scroll) card.scrollIntoView({block: 'center', behavior: 'smooth'}); }
-    map.flyTo(o.mk.getLatLng(), Math.max(map.getZoom(), 15), {duration: .7});
+    const card = document.querySelector(`.card[data-d="${id}"][data-no="${no}"]`); if (card) { card.classList.add('sel'); if (scroll) card.scrollIntoView({block: 'center', behavior: 'auto'}); }
+    const z = Math.max(map.getZoom(), 15);
+    if (z === map.getZoom()) map.panTo(o.mk.getLatLng(), {animate: true, duration: .3, easeLinearity: .5});
+    else map.setView(o.mk.getLatLng(), z, {animate: true, duration: .3});
     o.mk.openTooltip();
   }
   function onScroll() {
