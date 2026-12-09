@@ -52,6 +52,27 @@ header p{margin:0;color:var(--hero-sub);font-size:14px}
 .copy:focus-visible{outline:2px solid var(--fuji);outline-offset:2px}
 .btn svg{flex:0 0 auto}
 .stop .card{border-left:4px solid var(--tea)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.chip{flex:0 0 auto;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:500;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--fuji);color:var(--bg);border-color:var(--fuji)}
+.chip:focus-visible,.pick:focus-visible{outline:2px solid var(--fuji);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.item.on{border-color:var(--tea);box-shadow:0 0 0 1px var(--tea)}
+.item img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--line)}
+.item .body{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1}
+.item h3{margin:0;font-size:15px;line-height:1.35}
+.item .jp{font-size:12px;color:var(--sub)}
+.item .price{font-variant-numeric:tabular-nums;font-weight:700;color:var(--fuji);font-size:14px}
+.item .desc{margin:0;font-size:13px;color:var(--sub);flex:1}
+.store{align-self:flex-start;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;color:color-mix(in srgb,var(--c) 60%,var(--ink));background:color-mix(in srgb,var(--c) 16%,transparent)}
+.store.fm{--c:#2e9e63}.store.ls{--c:#3b78d8}.store.se{--c:#e0642f}
+.pick{margin-top:6px;min-height:40px;border-radius:10px;border:1px solid var(--tea);background:transparent;color:var(--tea);font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.pick[aria-pressed="true"]{background:var(--tea);color:var(--bg)}
+.mylist{display:flex;flex-direction:column;gap:6px}
+.mylist b{font-size:15px}
+.mylist ul{margin:0;padding-left:18px;font-size:14px}
+.mylist .sum{font-variant-numeric:tabular-nums;color:var(--sub);font-size:13px}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .in{max-width:640px;margin:0 auto;display:flex;gap:8px;padding:10px 16px;overflow-x:auto}
 nav a{flex:0 0 auto;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:500;font-size:14px}
@@ -217,7 +238,7 @@ const btnHtml = b => {
   return `<span class="pair">${a}<button type="button" class="copy" data-q="${b.q.replace(/"/g, '&quot;')}" aria-label="${b.label} 검색어 복사">복사</button></span>`;
 };
 
-nav.innerHTML = [['stay', '숙소'], ...days.map(d => [d.id, d.nav]), ['food', '맛집']].map(([id, t]) => `<a href="#${id}">${t}</a>`).join('');
+nav.innerHTML = [['stay', '숙소'], ...days.map(d => [d.id, d.nav]), ['food', '맛집'], ['shop', '편의점']].map(([id, t]) => `<a href="#${id}">${t}</a>`).join('');
 
 let html = `<section id="stay"><h2>숙소</h2>` + stays.map(s => `
   <div class="card stay"><span>${s[0]}</span><b>${s[1]}</b><span>${s[2]}</span>
@@ -253,7 +274,60 @@ days.forEach(d => {
 
 html += `<section id="food"><h2>맛집 · 카페</h2><div class="card shops">` + cafes.map(o => `
   <div class="shop"><div><b>${o[0]}</b><span>${o[1]}</span></div>${link(M(o[2]), '지도')}</div>`).join('') + `</div></section>`;
+html += `<section id="shop"><h2>편의점 추천 메뉴<small>쇼핑 리스트</small></h2>
+  <div class="card mylist" id="mylist"></div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">메뉴 이름과 가격(세금 포함)은 사진 속 라벨 기준이에요. 매장과 시기에 따라 없을 수 있어요.</p></section>`;
+
+const STORES = {fm: '패밀리마트', ls: '로손', se: '세븐일레븐'};
+const items = [
+  {id: 'matcha', s: 'fm', n: '말차 크루아상 도넛', jp: '抹茶のクロワッサンドーナツ', p: 180, d: '일본 패밀리마트 빵 중에서 맛이 가장 고급스러웠던 말차 도넛.', img: 'fm-matcha.jpg'},
+  {id: 'caramel', s: 'fm', n: '화이트 프랑스빵 더블 캐러멜', jp: '白生フランスパン ダブル焦がしキャラメル', p: 168, d: '생크림을 넣고 구운 빵. 휘핑크림과 구운 캐러멜 크림이 듬뿍 들어간 게 포인트.', img: 'fm-caramel.jpg'},
+  {id: 'pudding', s: 'fm', n: '나메라카 푸딩', jp: 'メイトーのなめらかプリン', p: null, d: '커스터드 크림에 가까운 푸딩.', img: 'fm-pudding.jpg'},
+  {id: 'snoopy', s: 'fm', n: '타베마스 스누피', jp: '食べマス スヌーピー 2026', p: 398, d: '패밀리마트 한정판. 사진 속 행사 기간은 10/20~11/9라서, 12월에는 없을 수 있어요.', img: 'fm-snoopy.jpg'},
+  {id: 'dango', s: 'ls', n: '미타라시 당고 (3개입)', jp: 'みたらし団子', p: 127, d: '로손 당고. 간이 세지 않고 적당히 달달하면서도 무난한 맛.', img: 'ls-dango.jpg'},
+  {id: 'natto', s: 'ls', n: '낫또 김밥 (데마키)', jp: '手巻寿司 納豆', p: 214, d: '간장 소스 낫또를 넣은 손말이 김밥.', img: 'ls-natto.jpg'},
+  {id: 'puff', s: 'ls', n: '프티 슈크림 12개', jp: 'なめらかカスタードのプチシュー12個', p: 322, d: '커스터드 크림이 든 미니 슈 12개. 냉장 제품이에요.', img: 'ls-puff.jpg'},
+  {id: 'eclair', s: 'ls', n: '프티 에클레어 6개 (초코)', jp: 'なめらかカスタードのプチエクレア6個', p: 322, d: '초코를 입힌 커스터드 에클레어 6개. 냉장 제품이에요.', img: 'ls-eclair.jpg'},
+  {id: 'potato', s: 'se', n: '냉동 대학고구마', jp: 'カリッと大学いも', p: null, d: '국산 고구마를 쓴 냉동 대학고구마. 냉동 제품이에요.', img: 'se-potato.jpg'}
+];
+let picked = new Set();
+try { picked = new Set(JSON.parse(localStorage.getItem('shz-picked') || '[]')); } catch (err) {}
+let filter = 'all';
+const yen = n => '¥' + n.toLocaleString('ja-JP');
+
+function renderShop() {
+  document.getElementById('chips').innerHTML = [['all', '전체'], ...Object.entries(STORES)].map(([k, t]) =>
+    `<button type="button" class="chip" data-f="${k}" aria-pressed="${filter === k}">${t}</button>`).join('');
+  document.getElementById('grid').innerHTML = items.filter(i => filter === 'all' || i.s === filter).map(i => {
+    const on = picked.has(i.id);
+    return `<article class="item${on ? ' on' : ''}"><img src="images/${i.img}" alt="${i.n}" loading="lazy">
+      <div class="body"><span class="store ${i.s}">${STORES[i.s]}</span><h3>${i.n}</h3><span class="jp">${i.jp}</span>
+      <span class="price">${i.p ? yen(i.p) : '가격 미확인'}</span><p class="desc">${i.d}</p>
+      <button type="button" class="pick" data-id="${i.id}" aria-pressed="${on}">${on ? '담았어요' : '리스트에 담기'}</button></div></article>`;
+  }).join('');
+  const sel = items.filter(i => picked.has(i.id));
+  const total = sel.reduce((a, i) => a + (i.p || 0), 0);
+  const unknown = sel.filter(i => !i.p).length;
+  document.getElementById('mylist').innerHTML = sel.length
+    ? `<b>내 쇼핑 리스트 ${sel.length}개</b><ul>${sel.map(i => `<li>${STORES[i.s]} · ${i.n}</li>`).join('')}</ul><span class="sum">합계 ${yen(total)}${unknown ? ` (가격 미확인 ${unknown}개 제외)` : ''}</span>`
+    : `<b>내 쇼핑 리스트</b><span class="sum">마음에 드는 메뉴를 담아 보세요.</span>`;
+}
+
 app.innerHTML = html;
+renderShop();
+app.addEventListener('click', ev => {
+  const c = ev.target.closest('.chip');
+  if (c) { filter = c.dataset.f; renderShop(); return; }
+  const k = ev.target.closest('.pick');
+  if (k) {
+    const id = k.dataset.id;
+    if (picked.has(id)) picked.delete(id); else picked.add(id);
+    try { localStorage.setItem('shz-picked', JSON.stringify([...picked])); } catch (err) {}
+    renderShop();
+  }
+});
 app.addEventListener('click', ev => {
   const b = ev.target.closest('.copy');
   if (!b) return;
