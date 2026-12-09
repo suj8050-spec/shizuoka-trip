@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시즈오카 여행 지도</title>
+<meta name="claude:search" content="12월 12일부터 15일까지의 시즈오카 3박 4일 여행 일정표. 날짜별 시간표와 장소마다 구글맵 버튼, 주차장 위치, 렌터카 드라이브 경로 링크가 있다. 모바일에서 보기 좋은 세로 타임라인 형식이다. 여행 플래너, 일본 드라이브 코스라고도 부른다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
+<style>
+/* 후지산 남색 + 시즈오카 찻잎 초록. 세로 타임라인, 장소마다 지도 버튼 */
+:root{
+  --bg:#f4f5f2; --card:#ffffff; --ink:#1c2438; --sub:#5b6478; --line:#dde0e6;
+  --fuji:#243a63; --tea:#3f7a45; --tea-bg:#e5f0e3; --warn:#b4432c; --warn-bg:#fbe9e4;
+  --car:#8a5a12; --car-bg:#f7ecd5;
+  --serif:"Noto Serif KR",Georgia,serif; --sans:"Noto Sans KR",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10141f; --card:#1a2030; --ink:#e8ebf3; --sub:#9aa4ba; --line:#2d3550;
+    --fuji:#9db7ee; --tea:#8cc791; --tea-bg:#1f3322; --warn:#f08d76; --warn-bg:#3a201a;
+    --car:#e8bf6a; --car-bg:#3a2e14; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10141f; --card:#1a2030; --ink:#e8ebf3; --sub:#9aa4ba; --line:#2d3550;
+  --fuji:#9db7ee; --tea:#8cc791; --tea-bg:#1f3322; --warn:#f08d76; --warn-bg:#3a201a;
+  --car:#e8bf6a; --car-bg:#3a2e14; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-text-size-adjust:100%}
+header{padding:28px 16px 12px;max-width:640px;margin:0 auto}
+h1{font-family:var(--serif);font-size:26px;margin:0 0 4px;color:var(--fuji);text-wrap:balance}
+header p{margin:0;color:var(--sub);font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .in{max-width:640px;margin:0 auto;display:flex;gap:8px;padding:10px 16px;overflow-x:auto}
+nav a{flex:0 0 auto;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:500;font-size:14px}
+nav a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid var(--fuji);outline-offset:2px}
+main{max-width:640px;margin:0 auto;padding:8px 16px 64px;display:flex;flex-direction:column;gap:28px}
+section{display:flex;flex-direction:column;gap:12px}
+h2{font-family:var(--serif);font-size:20px;margin:16px 0 0;color:var(--fuji)}
+h2 small{font-family:var(--sans);font-weight:400;font-size:13px;color:var(--sub);margin-left:6px}
+.route{margin:0;color:var(--sub);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stay{display:flex;flex-direction:column;gap:6px}
+.stay b{font-size:15px}
+.stay span{color:var(--sub);font-size:13px}
+.tl{display:flex;flex-direction:column;gap:10px}
+.stop{display:grid;grid-template-columns:64px 1fr;gap:12px}
+.time{font-variant-numeric:tabular-nums;font-weight:700;color:var(--fuji);font-size:14px;padding-top:14px;text-align:right;line-height:1.3}
+.stop .card{min-width:0}
+.stop h3{margin:0 0 2px;font-size:16px;line-height:1.35}
+.note{margin:2px 0 0;color:var(--sub);font-size:13.5px}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;margin-right:6px;font-weight:500;vertical-align:1px}
+.tag.opt{background:var(--tea-bg);color:var(--tea)}
+.tag.warn{background:var(--warn-bg);color:var(--warn)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:10px;text-decoration:none;font-weight:500;font-size:14px;background:var(--fuji);color:var(--bg)}
+.btn.park{background:var(--car-bg);color:var(--car);border:1px solid var(--car)}
+.btn.sub{background:transparent;color:var(--fuji);border:1px solid var(--fuji)}
+.drive{display:flex;flex-direction:column;gap:6px}
+.drive .btn{justify-content:center}
+.alert{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 14px;font-size:14px;margin:0}
+.tips{margin:0;padding-left:18px;font-size:14px}
+.tips li{margin:3px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--fuji)}
+details[open] summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+details .tips{padding-bottom:12px}
+.shops{display:flex;flex-direction:column;gap:10px}
+.shop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.shop div{min-width:0}
+.shop b{display:block;font-size:15px}
+.shop span{font-size:13px;color:var(--sub)}
+.shop .btn{flex:0 0 auto}
+footer{max-width:640px;margin:0 auto;padding:0 16px 40px;color:var(--sub);font-size:13px}
+@media (max-width:380px){.stop{grid-template-columns:52px 1fr;gap:8px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>시즈오카 여행 지도</h1>
+  <p>12/12 (토) ~ 12/15 (화) · 일출 6:40 · 일몰 16:30</p>
+</header>
+<nav><div class="in" id="nav"></div></nav>
+<main id="app"></main>
+<footer>영업시간, 버스 시간표, 주차 요금은 출발 전에 한 번 더 확인하세요. 지도 버튼은 구글맵 앱으로 열려요.</footer>
+
+<script>
+const e = encodeURIComponent;
+const M = q => 'https://www.google.com/maps/search/?api=1&query=' + e(q);
+const D = (o, d, w, mode) => 'https://www.google.com/maps/dir/?api=1&origin=' + e(o) + '&destination=' + e(d) + (w && w.length ? '&waypoints=' + e(w.join('|')) : '') + '&travelmode=' + (mode || 'driving');
+const m = (label, q) => ({label, href: M(q), kind: 'map'});
+const p = (label, q) => ({label, href: M(q), kind: 'park'});
+
+const stays = [
+  ['12/12', 'KOKO HOTEL 静岡', '静岡県静岡市葵区七間町11-1 · 시즈오카역 도보 약 13분', 'KOKO HOTEL 静岡 静岡県静岡市葵区七間町11-1'],
+  ['12/13', 'Hotel Nishimura', '静岡県富士市永田町1丁目149 · 후지시, 꿈의 대교 근처', 'ホテル西村 静岡県富士市永田町1丁目149'],
+  ['12/14', 'Shizutetsu Hotel Prezio 静岡駅南', '静岡県静岡市駿河区南町13-21 · 시즈오카역 남쪽 출구 도보 약 2분', 'しずてつホテルプレジオ静岡駅南 静岡県静岡市駿河区南町13-21']
+];
+
+const days = [
+  { id: 'd1', nav: '12/12', title: '12/12 (토)', sub: '도착, 오뎅, 편의점',
+    route: '공항 → 시즈오카역 → KOKO HOTEL → 오뎅거리 → 편의점 → 호텔',
+    stops: [
+      { t: '18:00', h: '후지산 시즈오카 공항 도착', n: '입국 후 버스 정류장으로 이동', b: [m('공항', '富士山静岡空港')] },
+      { t: '~19:00', h: '공항버스 → 시즈오카역', n: '직행 약 55~60분, 약 1,000~1,200엔. 항공편 시간에 맞춰 운행해요. 12/12 시간표는 공항 공식 사이트에서 확인하세요. 놓치면 시마다 경유(약 550엔) 또는 택시.',
+        b: [m('시즈오카역', '静岡駅'), {label: '공항→역 경로', href: D('富士山静岡空港', '静岡駅', null, 'transit'), kind: 'sub'}] },
+      { t: '~20:00', h: 'KOKO HOTEL 체크인', n: '시즈오카역에서 도보 약 13분', b: [m('호텔', 'KOKO HOTEL 静岡 静岡県静岡市葵区七間町11-1'), {label: '역→호텔 도보', href: D('静岡駅', 'KOKO HOTEL 静岡 静岡県静岡市葵区七間町11-1', null, 'walking'), kind: 'sub'}] },
+      { t: '20:30', h: '아오바 오뎅거리', n: '호텔에서 도보 약 7~8분 · 静岡市葵区常磐町1-8-7. 아래 오뎅바 목록 참고.', b: [m('오뎅거리', '青葉おでん街 静岡市葵区常磐町1-8-7'), {label: '호텔→오뎅 도보', href: D('KOKO HOTEL 静岡 静岡県静岡市葵区七間町11-1', '青葉おでん街 静岡市葵区常磐町1-8-7', null, 'walking'), kind: 'sub'}] },
+      { t: '22:00', h: '세븐일레븐', n: '1 Chome-6-3 Tokiwacho, Aoi Ward, 420-0034 · 오뎅거리 바로 옆', b: [m('세븐일레븐', '1 Chome-6-3 Tokiwacho, Aoi Ward, Shizuoka, 420-0034')] },
+      { t: '~22:30', h: '패밀리마트', n: '〒420-0035 Shichikencho 13番1 セブンタウンビル 101 · 호텔 바로 근처', b: [m('패밀리마트', 'Shichikencho 13-1 Aoi Ward Shizuoka 420-0035 ファミリーマート')] }
+    ],
+    extra: 'oden' },
+  { id: 'd2', nav: '12/13', title: '12/13 (일)', sub: '시라이토 폭포 · 타누키 호수',
+    route: '시즈오카 → 시라이토 폭포(점심) → 타누키 호수(일몰) → 후지시 호텔',
+    drive: {label: '렌터카 전체 경로 열기', href: D('ORIXレンタカー 静岡駅前店', 'ホテル西村 静岡県富士市永田町1丁目149', ['白糸の滝 観光駐車場', '田貫湖 駐車場 静岡県富士宮市猪之頭634'])},
+    stops: [
+      { t: '~8:30', h: 'KOKO HOTEL 체크아웃', n: '짐은 렌터카에 실어요', b: [m('호텔', 'KOKO HOTEL 静岡 静岡県静岡市葵区七間町11-1')] },
+      { t: '~9:00', h: '스타벅스 테이크아웃', n: 'Miyukicho 20 2階, 〒420-0857 · 호텔에서 도보 약 5~8분', b: [m('스타벅스', 'Starbucks Miyukicho 20 Aoi Ward Shizuoka 420-0857')] },
+      { t: '9:50', h: 'ORIX 렌터카 시즈오카 에키마에점', n: '10시까지. 한국 면허증과 국제운전면허증을 같이 지참하세요.', tag: ['warn', '10시 마감'], b: [m('렌터카', 'ORIXレンタカー 静岡駅前店')] },
+      { t: '10:15', h: '출발 → 시라이토 폭포', n: '약 1시간 30분, 도메이 고속 후지 IC 경유', b: [] },
+      { t: '11:45', h: '주차: 白糸の滝 観光駐車場', n: '승용차 약 128대, 500엔, 9:00~17:00경. 요금은 현장에서 확인하세요.', b: [p('주차장', '白糸の滝 観光駐車場 富士宮市上井出')] },
+      { t: '12:00', h: '점심: Hiraishiya (平石屋)', n: '주차장에서 도보 약 4분 · 266-7 Kamiide, Fujinomiya 418-0103 · 9~15시, 불규칙 휴무, 전화 0544-54-0068. 전용 주차장은 없어요.', tag: ['warn', '15시 마감'], b: [m('식당', '平石屋 富士宮市上井出266-7')] },
+      { t: '13:00', h: '시라이토 폭포 + 오토도메 폭포', n: '같은 주차장에서 도보 이동', b: [m('폭포', '白糸の滝 富士宮市')] },
+      { t: '14:00', h: '출발 → 타누키 호수', n: '약 30분', b: [] },
+      { t: '14:30', h: '타누키 호수', n: '호수 둘레길 산책, 일몰 직전 후지산. 634 Inokashira, Fujinomiya 418-0108. 반영은 바람에 달렸어요. 호숫가 "富岳テラス" 전망 테라스는 운영 여부를 확인하세요.', b: [m('호수', '田貫湖 富士宮市猪之頭'), p('무료 주차장', '田貫湖 駐車場 静岡県富士宮市猪之頭634')] },
+      { t: '16:30', h: '출발 → 후지시', n: '약 50분, 일몰 후라 어두운 길이에요', b: [] },
+      { t: '~17:20', h: 'Hotel Nishimura 체크인', n: '静岡県富士市永田町1丁目149 · 후지역 근처에서 저녁', b: [m('호텔', 'ホテル西村 静岡県富士市永田町1丁目149')] }
+    ] },
+  { id: 'd3', nav: '12/14', title: '12/14 (월)', sub: '꿈의 대교 · 오이시 공원 · 야마나카호',
+    route: '꿈의 대교 → 가와구치코 → 야마나카호 → 시즈오카 반납',
+    drive: {label: '렌터카 전체 경로 열기', href: D('ホテル西村 静岡県富士市永田町1丁目149', 'ORIXレンタカー 静岡駅前店', ['富士山夢の大橋 駐車場 静岡県富士市蓼原786-24', '大石公園 山梨県南都留郡富士河口湖町大石2585', '長池親水公園 山梨県南都留郡山中湖村平野322-2'])},
+    stops: [
+      { t: '6:15', h: '꿈의 대교 일출', n: '일출 약 6:40. 다리 아래 무료 주차장은 약 17대라 6시 전에 도착하세요. 〒416-0931 富士市蓼原786-24', tag: ['warn', '주차 17대'], b: [m('꿈의 대교', '富士山夢の大橋 静岡県富士市蓼原'), p('무료 주차장', '静岡県富士市蓼原786-24')] },
+      { t: '7:30', h: '호텔 복귀, 아침, 체크아웃', n: '', b: [m('호텔', 'ホテル西村 静岡県富士市永田町1丁目149')] },
+      { t: '8:15', h: '출발 → 오이시 공원', n: '약 1시간 30분', b: [] },
+      { t: '10:00', h: '오이시 공원', n: '후지산 뷰. 山梨県南都留郡富士河口湖町大石2585. 주차 요금은 지도에서 확인하세요.', b: [m('공원', '大石公園 山梨県南都留郡富士河口湖町大石2585'), p('주차장', '大石公園 駐車場')] },
+      { t: '11:00', h: '가와구치코 점심 (호토)', n: '예: ほうとう不動 北本店. 영업시간을 확인하세요.', b: [m('식당', 'ほうとう不動 北本店 河口湖')] },
+      { t: '12:30', h: '야마나카호 백조', n: '약 80대. 山中湖村平野322-2. 백조 시기는 山中湖村観光課 0555-62-9977에 문의하세요.', tag: ['opt', '지연 시 생략'], b: [m('공원', '長池親水公園 山梨県南都留郡山中湖村平野322-2'), p('주차장', '長池親水公園 駐車場 山中湖村平野322-2')] },
+      { t: '13:45', h: '출발 → 시즈오카', n: '약 2시간 15분', b: [] },
+      { t: '~16:00', h: '주유 (만땅 반납)', n: '렌터카 영업소 근처 주유소', b: [m('주유소', '静岡駅 周辺 ガソリンスタンド')] },
+      { t: '17:15', h: 'ORIX 렌터카 반납', n: '18:00 마감. 이 일정에서 가장 중요한 시간이에요.', tag: ['warn', '18:00 마감'], b: [m('렌터카', 'ORIXレンタカー 静岡駅前店')] },
+      { t: '18:00', h: 'Prezio Ekinan 체크인', n: '静岡県静岡市駿河区南町13-21 · 남쪽 출구 도보 약 2분', b: [m('호텔', 'しずてつホテルプレジオ静岡駅南 静岡県静岡市駿河区南町13-21')] },
+      { t: '저녁', h: '돈키호테 静岡両替町店', n: '새벽 3시까지 영업. 저녁 식사 후 쇼핑하기 좋아요.', b: [m('돈키호테', 'ドン・キホーテ 静岡両替町店')] }
+    ] },
+  { id: 'd4', nav: '12/15', title: '12/15 (화)', sub: '출국',
+    route: '체크아웃 → (미호노 마츠바라) → 돈키호테 → 공항버스 → 공항 → 19:00 비행',
+    stops: [
+      { t: '~9:00', h: '체크아웃, 짐은 코인로커', n: '시즈오카역 코인로커', b: [m('시즈오카역', '静岡駅')] },
+      { t: '9:00', h: '미호노 마츠바라', n: 'JR로 시미즈역 약 13분, 이후 버스. 오전이 후지산이 선명해요.', tag: ['opt', '선택'], b: [m('미호노 마츠바라', '三保松原'), m('시미즈역', '清水駅')] },
+      { t: '12:00', h: '돈키호테 쇼핑', n: '新静岡駅前店은 けやきプラザ 2층, 10~21시(개점 당시 정보). 静岡両替町店은 새벽 3시까지.', b: [m('新静岡駅前店', 'ドン・キホーテ 新静岡駅前店 けやきプラザ'), m('両替町店', 'ドン・キホーテ 静岡両替町店')] },
+      { t: '~15:30', h: '시즈오카역 → 공항버스', n: '출발 시각은 공식 시간표를 확인하세요. 약 55~60분 소요.', tag: ['warn', '시간표 확인'], b: [m('시즈오카역', '静岡駅'), {label: '역→공항 경로', href: D('静岡駅', '富士山静岡空港', null, 'transit'), kind: 'sub'}] },
+      { t: '~16:30', h: '공항 도착, 체크인', n: '', b: [m('공항', '富士山静岡空港')] },
+      { t: '19:00', h: '비행기 출발', n: '', b: [] }
+    ] }
+];
+
+const oden = [
+  ['ゆうちゃん', '青葉横丁 안, 현지 랭킹 1위', '青葉横丁 ゆうちゃん おでん 静岡'],
+  ['ひので', '青葉おでん街, 랭킹 2위', '青葉おでん街 ひので 静岡'],
+  ['三河屋', '진한 흑국물, 17~22시', '三河屋 おでん 静岡 常磐町'],
+  ['ききょう', '카운터석, 기쿄야키', 'おでん処 ききょう 静岡']
+];
+const cafes = [
+  ['しずチカ茶店 一茶', '시즈오카역 북쪽 지하광장, 도보 2분', 'しずチカ茶店 一茶 静岡駅'],
+  ['長八珈琲店', '역에서 도보 10분, 사이폰 커피', '長八珈琲店 静岡'],
+  ['TAKIMOTOYA 카페', '시라이토 폭포 입구 근처, 11~16시, 목요일 휴무', 'TAKIMOTOYA SOUVENIR&CAFE 白糸の滝'],
+  ['九十厨 富士店', '후지시 해산물 이자카야, 12/13 저녁 후보', '九十厨 富士店']
+];
+
+const nav = document.getElementById('nav');
+const app = document.getElementById('app');
+const link = (h, t, c) => `<a class="btn ${c || ''}" href="${h}" target="_blank" rel="noopener">${t}</a>`;
+const btnHtml = b => link(b.href, (b.kind === 'park' ? 'P ' : b.kind === 'sub' ? '' : '지도 ') + b.label, b.kind === 'park' ? 'park' : b.kind === 'sub' ? 'sub' : '');
+
+nav.innerHTML = [['stay', '숙소'], ...days.map(d => [d.id, d.nav]), ['food', '맛집']].map(([id, t]) => `<a href="#${id}">${t}</a>`).join('');
+
+let html = `<section id="stay"><h2>숙소</h2>` + stays.map(s => `
+  <div class="card stay"><span>${s[0]}</span><b>${s[1]}</b><span>${s[2]}</span>
+  <div class="btns">${link(M(s[3]), '지도 열기')}</div></div>`).join('') + `</section>`;
+
+days.forEach(d => {
+  html += `<section id="${d.id}"><h2>${d.title}<small>${d.sub}</small></h2><p class="route">${d.route}</p>`;
+  if (d.drive) html += `<div class="drive">${link(d.drive.href, d.drive.label)}</div>`;
+  html += `<div class="tl">` + d.stops.map(s => `
+    <div class="stop"><div class="time">${s.t}</div>
+    <div class="card"><h3>${s.tag ? `<span class="tag ${s.tag[0]}">${s.tag[1]}</span>` : ''}${s.h}</h3>
+    ${s.n ? `<p class="note">${s.n}</p>` : ''}
+    ${s.b.length ? `<div class="btns">${s.b.map(btnHtml).join('')}</div>` : ''}</div></div>`).join('') + `</div>`;
+  if (d.extra === 'oden') {
+    html += `<details open><summary>오뎅바 후보</summary><div class="shops">` + oden.map(o => `
+      <div class="shop"><div><b>${o[0]}</b><span>${o[1]}</span></div>${link(M(o[2]), '지도')}</div>`).join('') + `</div><p class="note" style="padding-bottom:12px">구글 별점은 확인하지 못했어요. 지도에서 4점 이상인지 보고 고르세요. 12/12는 토요일이라 대부분 영업해요.</p></details>
+    <details><summary>오뎅 주문 팁</summary><ul class="tips">
+      <li><b>쿠로한펜(黒はんぺん)</b>은 필수예요. 정어리를 뼈째 갈아 만든 어묵이에요.</li>
+      <li><b>다시코(魚粉)와 아오노리</b>를 뿌려 먹는 게 시즈오카 스타일이에요.</li>
+      <li>국물은 진한 간장색이지만 짜지 않아요. 소고기 스지, 다이콘, 계란, 곤약도 추천해요.</li>
+      <li>겨자(カラシ)는 조금만 찍어요.</li>
+      <li>3~4개씩 시키고 더 시키는 방식으로 먹어요. 꼬치 수로 계산하는 가게가 많아요.</li>
+      <li>한 곳에 오래 있기보다 2곳을 가볍게 돌아도 좋아요.</li></ul></details>`;
+  }
+  if (d.id === 'd2') html += `<details><summary>타누키 호수 · 이 순서 팁</summary><ul class="tips">
+      <li>Hiraishiya가 15시까지라 점심을 낮 12시에 넣을 수 있는 순서예요.</li>
+      <li>후지산은 호수 동쪽에 보여요. 오후엔 햇빛이 정면에 닿아 밝게 보이고, 일몰 무렵엔 바람이 잦아드는 편이에요.</li>
+      <li>물에 비친 후지산은 바람 없는 이른 아침이 가장 선명해요. 오후 도착이라 반영은 바람에 달렸어요.</li>
+      <li>구름에 가린 날은 12/14 아침 꿈의 대교가 만회 기회예요.</li></ul></details>`;
+  if (d.id === 'd3') html += `<p class="alert">오이시 공원 → 야마나카호 → 시즈오카 순서가 이동 거리가 가장 짧아요. 지연되면 야마나카호를 빼고, 반납 시간을 지키세요.</p>`;
+  html += `</section>`;
+});
+
+html += `<section id="food"><h2>맛집 · 카페</h2><div class="card shops">` + cafes.map(o => `
+  <div class="shop"><div><b>${o[0]}</b><span>${o[1]}</span></div>${link(M(o[2]), '지도')}</div>`).join('') + `</div></section>`;
+app.innerHTML = html;
+</script>
+</body>
+</html>
