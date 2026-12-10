@@ -10,30 +10,30 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="vendor/leaflet.css">
 <style>
-/* 후지산 남색 + 시즈오카 찻잎 초록. 세로 타임라인, 장소마다 지도 버튼 */
+/* 맑은 하늘색 + 시즈오카 찻잎 초록 + 살구빛 포인트. 세로 타임라인, 장소마다 지도 버튼 */
 :root{
-  --bg:#f4f5f2; --card:#ffffff; --ink:#1c2438; --sub:#5b6478; --line:#dde0e6;
-  --fuji:#243a63; --tea:#3f7a45; --tea-bg:#e5f0e3; --warn:#b4432c; --warn-bg:#fbe9e4;
-  --car:#8a5a12; --car-bg:#f7ecd5;
-  --sky1:#bfdcf5; --sky2:#fde3d8; --sun:#f4a38c; --mt:#4a6aa5; --snow:#ffffff; --cloud:#ffffff;
-  --tea1:#86b57f; --tea2:#5a9a5f; --hero-ink:#1c2438; --hero-sub:#3d4a6b;
+  --bg:#f1f8fd; --card:#ffffff; --ink:#16324f; --sub:#5a7690; --line:#d8e8f3;
+  --fuji:#2b7de9; --tea:#27b27a; --tea-bg:#dff6ea; --warn:#ef6a4b; --warn-bg:#ffece5;
+  --car:#b86a00; --car-bg:#fff1d1;
+  --sky1:#7fc8ff; --sky2:#fff0e4; --sun:#ffb199; --mt:#5a8fe6; --snow:#ffffff; --cloud:#ffffff;
+  --tea1:#a4e0a0; --tea2:#4cc47c; --hero-ink:#0f2c52; --hero-sub:#2f5885;
   --serif:"Noto Serif KR",Georgia,serif; --sans:"Noto Sans KR",system-ui,-apple-system,sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --bg:#10141f; --card:#1a2030; --ink:#e8ebf3; --sub:#9aa4ba; --line:#2d3550;
-    --fuji:#9db7ee; --tea:#8cc791; --tea-bg:#1f3322; --warn:#f08d76; --warn-bg:#3a201a;
-    --car:#e8bf6a; --car-bg:#3a2e14; color-scheme:dark;
-    --sky1:#0e1730; --sky2:#46395f; --sun:#e0866f; --mt:#2c3f70; --snow:#d3dcf5; --cloud:#8d97bb;
-    --tea1:#2f5a38; --tea2:#244a2e; --hero-ink:#eef1fa; --hero-sub:#b6c0dc;
+    --bg:#0e1a2a; --card:#162638; --ink:#eaf3fb; --sub:#9db4c9; --line:#27405a;
+    --fuji:#68adff; --tea:#5fd49e; --tea-bg:#12352a; --warn:#ff8f73; --warn-bg:#3a1f19;
+    --car:#ffc65c; --car-bg:#3a2c10; color-scheme:dark;
+    --sky1:#0d2a52; --sky2:#54406b; --sun:#e0866f; --mt:#2f4f88; --snow:#d8e4fa; --cloud:#8d9dc4;
+    --tea1:#2f6a48; --tea2:#24563a; --hero-ink:#eef4ff; --hero-sub:#b6c8e6;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#10141f; --card:#1a2030; --ink:#e8ebf3; --sub:#9aa4ba; --line:#2d3550;
-  --fuji:#9db7ee; --tea:#8cc791; --tea-bg:#1f3322; --warn:#f08d76; --warn-bg:#3a201a;
-  --car:#e8bf6a; --car-bg:#3a2e14; color-scheme:dark;
-  --sky1:#0e1730; --sky2:#46395f; --sun:#e0866f; --mt:#2c3f70; --snow:#d3dcf5; --cloud:#8d97bb;
-  --tea1:#2f5a38; --tea2:#244a2e; --hero-ink:#eef1fa; --hero-sub:#b6c0dc;
+  --bg:#0e1a2a; --card:#162638; --ink:#eaf3fb; --sub:#9db4c9; --line:#27405a;
+  --fuji:#68adff; --tea:#5fd49e; --tea-bg:#12352a; --warn:#ff8f73; --warn-bg:#3a1f19;
+  --car:#ffc65c; --car-bg:#3a2c10; color-scheme:dark;
+  --sky1:#0d2a52; --sky2:#54406b; --sun:#e0866f; --mt:#2f4f88; --snow:#d8e4fa; --cloud:#8d9dc4;
+  --tea1:#2f6a48; --tea2:#24563a; --hero-ink:#eef4ff; --hero-sub:#b6c8e6;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
@@ -99,7 +99,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid
 nav .in{max-width:640px;margin:0 auto;display:flex;gap:8px;padding:10px 16px;overflow-x:auto}
 nav a{flex:0 0 auto;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:500;font-size:14px}
 nav a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid var(--fuji);outline-offset:2px}
-main{max-width:640px;margin:0 auto;padding:8px 16px 64px;display:flex;flex-direction:column;gap:28px}
+main{max-width:640px;margin:0 auto;padding:8px 16px 96px;display:flex;flex-direction:column;gap:28px}
 section{display:flex;flex-direction:column;gap:12px}
 h2{font-family:var(--serif);font-size:20px;margin:16px 0 0;color:var(--fuji)}
 h2 small{font-family:var(--sans);font-weight:400;font-size:13px;color:var(--sub);margin-left:6px}
@@ -109,8 +109,7 @@ h2 small{font-family:var(--sans);font-weight:400;font-size:13px;color:var(--sub)
 .stay b{font-size:15px}
 .stay span{color:var(--sub);font-size:13px}
 .tl{display:flex;flex-direction:column;gap:10px}
-.stop{display:grid;grid-template-columns:64px 1fr;gap:12px}
-.time{font-variant-numeric:tabular-nums;font-weight:700;color:var(--fuji);font-size:14px;padding-top:14px;text-align:right;line-height:1.3}
+.time{font-variant-numeric:tabular-nums;font-weight:700;color:var(--fuji);font-size:14px}
 .stop .card{min-width:0}
 .stop h3{margin:0 0 2px;font-size:16px;line-height:1.35}
 .note{margin:2px 0 0;color:var(--sub);font-size:13.5px}
@@ -137,17 +136,71 @@ details .tips{padding-bottom:12px}
 .shop span{font-size:13px;color:var(--sub)}
 .shop .btn{flex:0 0 auto}
 footer{max-width:640px;margin:0 auto;padding:0 16px 40px;color:var(--sub);font-size:13px}
-@media (max-width:380px){.stop{grid-template-columns:52px 1fr;gap:8px}}
 
 .live{max-width:640px;margin:0 auto;height:34vh;min-height:200px;max-height:320px;border-radius:0 0 14px 14px;overflow:hidden;border:1px solid var(--line);border-top:0}
 .live[hidden]{display:none}
 .pin{width:30px;height:30px;border-radius:50%;background:var(--fuji);color:var(--bg);border:3px solid #fff;display:flex;align-items:center;justify-content:center;font:700 13px var(--sans);box-shadow:0 1px 4px rgba(0,0,0,.4)}
 .pin.on{background:var(--warn);color:#fff;transform:scale(1.25)}
 .leaflet-container{font-family:var(--sans)}
-.time{display:flex;flex-direction:column;align-items:flex-end}
-.time .num{margin-top:6px;width:24px;height:24px;border-radius:50%;background:var(--fuji);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;font-size:12px}
 .card[data-ll]{cursor:pointer}
 .card.sel{border-color:var(--warn);box-shadow:0 0 0 1px var(--warn)}
+
+.tl{position:relative;display:flex;flex-direction:column;gap:0}
+.tl::before{content:"";position:absolute;left:var(--rx);top:22px;bottom:22px;width:2px;background:var(--line)}
+.tl{--rx:calc(var(--tw) + 7px)}
+:root{--tw:74px}
+.stop{display:grid;grid-template-columns:var(--tw) 28px 1fr;gap:0;position:relative}
+.stop .card{margin-left:6px;margin-bottom:0}.stop{padding-bottom:2px}
+.time{display:block;text-align:right;padding:14px 8px 0 0;line-height:1.3}
+.rail{display:flex;justify-content:center;padding-top:14px;position:relative;z-index:1}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--fuji);border:2px solid var(--bg);margin-top:5px;box-shadow:0 0 0 2px var(--line)}
+.dot.n{width:26px;height:26px;margin-top:-1px;display:flex;align-items:center;justify-content:center;color:var(--bg);font-size:12px;font-weight:700;border:2px solid var(--card);box-shadow:none}
+.go{display:grid;grid-template-columns:var(--tw) 28px 1fr;min-height:22px;align-items:center}
+.go .gl{position:absolute;left:0;width:calc(var(--tw) - 8px);transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-end;gap:4px;z-index:2}
+.go .gn{grid-column:3;font-size:12.5px;color:var(--sub);padding-left:6px}
+.gchip{display:inline-flex;flex-direction:column;align-items:center;font-size:11.5px;line-height:1.25;padding:3px 7px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--sub);text-align:center;font-weight:500}
+.gchip{word-break:keep-all;max-width:100%}
+.gchip .gm{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.gchip .gv{font-variant-numeric:tabular-nums}
+.gchip.car{color:var(--car);border-color:var(--car);background:var(--car-bg)}
+.gchip.bus{color:var(--tea);border-color:var(--tea);background:var(--tea-bg)}
+@media (max-width:380px){:root{--tw:68px}.stop,.go{grid-template-columns:var(--tw) 24px 1fr}}
+.segl{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;background:rgba(255,255,255,.92);border:1px solid #ef6a4b;color:#b8432a;font:600 10.5px var(--sans);padding:1px 6px;border-radius:9px}
+.zlo .segt{display:none}
+
+footer{padding-bottom:96px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:1000;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+.tabbar .in{display:flex;width:100%;max-width:640px}
+.tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;border:0;background:transparent;color:var(--sub);font:600 12px var(--sans);cursor:pointer;min-height:56px}
+.tabbar button[aria-selected="true"]{color:var(--fuji)}
+.tabbar button svg{width:24px;height:24px}
+[hidden]{display:none !important}
+.nb{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--fuji);color:var(--bg);font-size:12px;font-weight:700;margin-right:6px;vertical-align:1px}
+.card.sel .nb{background:var(--warn);color:#fff}
+.scats{display:flex;gap:8px}
+.scats button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px var(--sans);cursor:pointer}
+.scats button[aria-pressed="true"]{background:var(--fuji);color:var(--bg);border-color:var(--fuji)}
+.spanel{display:flex;flex-direction:column;gap:12px}
+.memo{display:flex;flex-direction:column;gap:8px}
+.memo form{display:flex;gap:8px}
+.memo input[type=text]{flex:1;min-width:0;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:15px var(--sans);background:var(--bg);color:var(--ink)}
+.memo form button{min-height:42px;padding:0 16px;border:0;border-radius:10px;background:var(--fuji);color:var(--bg);font:600 14px var(--sans);cursor:pointer}
+.memo ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.memo li{display:flex;align-items:center;gap:10px;min-height:40px;border-bottom:1px solid var(--line)}
+.memo li label{flex:1;display:flex;align-items:center;gap:10px;cursor:pointer}
+.memo li.done span{text-decoration:line-through;color:var(--sub)}
+.memo li button{border:0;background:transparent;color:var(--sub);font-size:18px;min-width:36px;min-height:36px;cursor:pointer}
+
+.card{box-shadow:0 2px 10px rgba(43,125,233,.08);border-radius:14px}
+.stop .card{border-left:4px solid var(--tea)}
+.btn{box-shadow:0 1px 3px rgba(43,125,233,.25)}
+.btn.park{box-shadow:none}
+nav{background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px)}
+nav a{font-weight:600}
+h2{color:var(--ink)}
+h2::before{content:"";display:inline-block;width:6px;height:18px;border-radius:3px;background:var(--tea);margin-right:8px;vertical-align:-2px}
+.tabbar{box-shadow:0 -4px 16px rgba(43,125,233,.08)}
+header::after{height:12px}
 </style>
 </head>
 <body>
@@ -173,6 +226,10 @@ footer{max-width:640px;margin:0 auto;padding:0 16px 40px;color:var(--sub);font-s
 <nav><div class="in" id="nav"></div><div class="live" id="livemap" hidden></div></nav>
 <main id="app"></main>
 <footer>영업시간, 버스 시간표, 주차 요금은 출발 전에 한 번 더 확인하세요. 지도 버튼이 안 열리면 "복사"를 눌러 구글맵 검색창에 붙여넣으세요. 카카오톡 안에서 열었다면 사파리나 크롬으로 다시 열어 보세요.</footer>
+<div class="tabbar" role="tablist"><div class="in">
+  <button type="button" role="tab" id="tab-plan" data-tab="plan" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>일정</button>
+  <button type="button" role="tab" id="tab-shop" data-tab="shop" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg>쇼핑</button>
+</div></div>
 
 <script src="vendor/leaflet.js"></script>
 <script>
@@ -192,54 +249,52 @@ const stays = [
 ];
 
 const days = [
-  { id: 'd1', nav: '12/12', title: '12/12 (토)', sub: '도착, 오뎅, 편의점',
+  { id: 'd1', nav: '12/12', title: '12/12 (토)', sub: '',
     route: '공항 → 시즈오카역 → KOKO HOTEL → 오뎅거리 → 편의점 → 호텔',
     stops: [
-      { t: '18:00', h: '후지산 시즈오카 공항 도착', n: '입국 후 버스 정류장으로 이동', b: [m('공항', '富士山静岡空港')] },
-      { t: '~19:00', h: '공항버스 → 시즈오카역', n: '직행 약 55~60분, 약 1,000~1,200엔. 항공편 시간에 맞춰 운행해요. 12/12 시간표는 공항 공식 사이트에서 확인하세요. 놓치면 시마다 경유(약 550엔) 또는 택시.',
+      { t: '18:00', h: '후지산 시즈오카 공항 도착', n: '3번 정류장으로 이동, 그 누구보다 빠르게 뛰기', b: [m('공항', '富士山静岡空港')] },
+      { t: '19:00', h: '공항버스 → 시즈오카역', n: '시즈오카 공항 → 시즈오카역 (19:00 출발, 19:57 도착). 트래블월렛 카드로 결제할 수 있어요. 탈 때와 내릴 때 모두 카드를 단말기에 찍어야 해요.',
         b: [{label: '시내 가는 방법 (블로그)', href: 'https://blog.naver.com/arare_erara/224479221476', kind: 'sub'}] },
-      { t: '~20:00', h: 'KOKO HOTEL 체크인', n: '시즈오카역에서 도보 약 13분', b: [m('호텔', 'KOKO HOTEL 静岡 静岡県静岡市葵区七間町11-1'), {label: '역→호텔 도보', href: D('静岡駅', 'KOKO HOTEL 静岡 静岡県静岡市葵区七間町11-1', null, 'walking'), kind: 'sub'}] },
-      { t: '20:30', h: '아오바 오뎅거리', n: '호텔에서 도보 약 7~8분 · 静岡市葵区常磐町1-8-7. 아래 오뎅바 목록 참고.', b: [m('오뎅거리', '青葉おでん街 静岡市葵区常磐町1-8-7'), {label: '호텔→오뎅 도보', href: D('KOKO HOTEL 静岡 静岡県静岡市葵区七間町11-1', '青葉おでん街 静岡市葵区常磐町1-8-7', null, 'walking'), kind: 'sub'}] },
-      { t: '22:00', h: '세븐일레븐', n: '1 Chome-6-3 Tokiwacho, Aoi Ward, 420-0034 · 오뎅거리 바로 옆', b: [m('세븐일레븐', '1 Chome-6-3 Tokiwacho, Aoi Ward, Shizuoka, 420-0034')] },
-      { t: '~22:30', h: '패밀리마트', n: '〒420-0035 Shichikencho 13番1 セブンタウンビル 101 · 호텔 바로 근처', b: [m('패밀리마트', 'Shichikencho 13-1 Aoi Ward Shizuoka 420-0035 ファミリーマート')] }
+      { go: [['bus','57분']], t: '19:57', h: '시즈오카역', n: '', b: [m('시즈오카역', '静岡駅')] },
+      { go: [['walk','13분']], t: '~20:00', h: 'KOKO HOTEL 체크인', n: '', b: [m('호텔', 'KOKO HOTEL 静岡 静岡県静岡市葵区七間町11-1'), {label: '역→호텔 도보', href: D('静岡駅', 'KOKO HOTEL 静岡 静岡県静岡市葵区七間町11-1', null, 'walking'), kind: 'sub'}] },
+      { go: [['walk','7분']], t: '20:30', h: '아오바 오뎅거리', n: '', b: [m('오뎅거리', '青葉おでん街 静岡市葵区常磐町1-8-7'), {label: '호텔→오뎅 도보', href: D('KOKO HOTEL 静岡 静岡県静岡市葵区七間町11-1', '青葉おでん街 静岡市葵区常磐町1-8-7', null, 'walking'), kind: 'sub'}] },
+      { go: [['walk','2분']], t: '22:00', h: '세븐일레븐', n: '오뎅거리 바로 옆', b: [m('세븐일레븐', '1 Chome-6-3 Tokiwacho, Aoi Ward, Shizuoka, 420-0034')] },
+      { go: [['walk','3분']], t: '~22:30', h: '패밀리마트', n: '호텔 바로 근처', b: [m('패밀리마트', 'Shichikencho 13-1 Aoi Ward Shizuoka 420-0035 ファミリーマート')] }
     ],
     extra: 'oden' },
-  { id: 'd2', nav: '12/13', title: '12/13 (일)', sub: '시라이토 폭포 · 타누키 호수',
-    route: '시즈오카 → 시라이토 폭포(점심) → 타누키 호수(일몰) → 후지시 호텔',
+  { id: 'd2', nav: '12/13', title: '12/13 (일)', sub: '미호노 · 시미즈 · 타누키 호수 · 시라이토 폭포',
+    route: '호텔 → 스타벅스 → 렌터카 → 미호노 마츠바라 → 시미즈 어시장 → 타누키 호수 → 시라이토 폭포 → 이온몰 → 후지시 호텔',
     stops: [
-      { t: '~8:30', h: 'KOKO HOTEL 체크아웃', n: '짐은 렌터카에 실어요', b: [m('호텔', 'KOKO HOTEL 静岡 静岡県静岡市葵区七間町11-1')] },
-      { t: '~9:00', h: '스타벅스 테이크아웃', n: 'Miyukicho 20 2階, 〒420-0857 · 호텔에서 도보 약 5~8분', b: [m('스타벅스', 'Starbucks Miyukicho 20 Aoi Ward Shizuoka 420-0857')] },
-      { t: '9:50', h: 'ORIX 렌터카 시즈오카 에키마에점', n: '10시까지. 한국 면허증과 국제운전면허증을 같이 지참하세요.', b: [m('렌터카', '11-10 Miyukicho, Aoi Ward, Shizuoka, 420-0857')] },
-      { t: '10:15', h: '출발 → 시라이토 폭포', n: '약 1시간 30분, 도메이 고속 후지 IC 경유', b: [] },
-      { t: '11:45', h: '시라이토 폭포 주차장', n: '', b: [p('1) Shiraito Falls Parking', 'Shiraito Falls Parking, Kamiide, Fujinomiya, Shizuoka 418-0103'), p('2) 白糸の滝 (227 Kamiide)', '白糸の滝 227 Kamiide, Fujinomiya, Shizuoka 418-0103')] },
-      { t: '12:00', h: '점심: Hiraishiya (平石屋)', n: '주차장에서 도보 약 4분 · 266-7 Kamiide, Fujinomiya 418-0103 · 9~15시, 불규칙 휴무, 전화 0544-54-0068. 전용 주차장은 없어요.', tag: ['warn', '15시 마감'], b: [m('식당', '平石屋 富士宮市上井出266-7')] },
-      { t: '13:00', h: '시라이토 폭포', n: '주차장에서 도보 이동', b: [m('폭포', '白糸の滝 227 Kamiide, Fujinomiya, Shizuoka 418-0103')] },
-      { t: '14:00', h: '출발 → 타누키 호수', n: '약 30분', b: [] },
-      { t: '14:30', h: '타누키 호수', n: '호수 둘레길 산책, 일몰 직전 후지산. 634 Inokashira, Fujinomiya 418-0108. 반영은 바람에 달렸어요. 호숫가 "富岳テラス" 전망 테라스는 운영 여부를 확인하세요.', b: [m('호수', '田貫湖 富士宮市猪之頭'), p('1) 富岳テラス 앞 (무료)', '田貫湖ふれあい自然塾 駐車場 静岡県富士宮市佐折633-14'), p('2) 田貫湖キャンプ場 (무료 약 200대)', '田貫湖キャンプ場 駐車場 静岡県富士宮市')] },
-      { t: '16:30', h: '출발 → 후지시', n: '약 50분, 일몰 후라 어두운 길이에요', b: [] },
-      { t: '~17:20', h: 'Hotel Nishimura 체크인', n: '静岡県富士市永田町1丁目149 · 후지역 근처에서 저녁', b: [m('호텔', 'ホテル西村 静岡県富士市永田町1丁目149')] }
+      { t: '~8:30', h: 'KOKO HOTEL 체크아웃', n: '', b: [m('호텔', 'KOKO HOTEL 静岡 静岡県静岡市葵区七間町11-1')] },
+      { go: [['walk','5분']], t: '~9:00', h: '스타벅스 테이크아웃', n: '', b: [m('스타벅스', 'Starbucks Miyukicho 20 Aoi Ward Shizuoka 420-0857')] },
+      { go: [['walk','4분']], t: '9:50', h: 'ORIX 렌터카 픽업', n: '시즈오카 에키마에점. 한국 면허증과 국제운전면허증을 같이 지참하세요.', b: [m('렌터카', '11-10 Miyukicho, Aoi Ward, Shizuoka, 420-0857')] },
+      { go: [['car','40분']], t: '11:00', h: '미호노 마츠바라 (우천 시 생략)', n: '소나무 숲 해변 산책. 오전에 후지산이 선명해요.', b: [m('미호노 마츠바라', '三保松原'), p('주차장', '三保松原市営駐車場')] },
+      { go: [['car','20분','우천이면 시즈오카에서 바로']], t: '12:30', h: '점심: 시미즈 어시장 참치덮밥', n: '참치덮밥(마구로동)을 먹어요.', b: [m('시미즈 어시장', '清水魚市場 河岸の市 静岡市清水区島崎町149'), p('주차장', '清水魚市場 河岸の市 駐車場')] },
+      { go: [['car','1시간 20분']], t: '14:45', h: '타누키 호수', n: '호수 둘레길 산책, 일몰 직전 후지산.', b: [m('호수', '田貫湖 富士宮市猪之頭'), p('1) 富岳テラス 앞 (무료)', '田貫湖ふれあい自然塾 駐車場 静岡県富士宮市佐折633-14'), p('2) 田貫湖キャンプ場 (무료 약 200대)', '田貫湖キャンプ場 駐車場 静岡県富士宮市')] },
+      { go: [['car','30분']], t: '16:00', h: '시라이토 폭포', n: '주차장에서 도보 이동. 일몰이 약 16:30이라 서둘러 보세요.', tag: ['warn', '일몰 16:30'], b: [m('폭포', '白糸の滝 227 Kamiide, Fujinomiya, Shizuoka 418-0103'), p('1) Shiraito Falls Parking', 'Shiraito Falls Parking, Kamiide, Fujinomiya, Shizuoka 418-0103'), p('2) 白糸の滝 (227 Kamiide)', '白糸の滝 227 Kamiide, Fujinomiya, Shizuoka 418-0103')] },
+      { go: [['car','25분']], t: '17:00', h: '이온몰 후지미야', n: '저녁과 쇼핑', b: [m('이온몰', 'イオンモール富士宮 静岡県富士宮市浅間町1-8'), p('주차장', 'イオンモール富士宮 駐車場')] },
+      { go: [['car','20분']], t: '18:30', h: '돈키호테 UNY 후지추오점', n: '호텔에서 차로 5분', b: [m('돈키호테', '〒416-0952 静岡県富士市青葉町625 ドン・キホーテ UNY 富士中央店'), p('주차장', '〒416-0952 静岡県富士市青葉町625 駐車場')] },
+      { go: [['car','5분']], t: '~19:30', h: 'Hotel Nishimura 체크인', n: '静岡県富士市永田町1丁目149', b: [m('호텔', 'ホテル西村 静岡県富士市永田町1丁目149')] }
     ] },
-  { id: 'd3', nav: '12/14', title: '12/14 (월)', sub: '꿈의 대교 · 오이시 공원 · 야마나카호',
-    route: '꿈의 대교 → 가와구치코 → 야마나카호 → 시즈오카 반납',
+  { id: 'd3', nav: '12/14', title: '12/14 (월)', sub: '꿈의 대교 · 야마나카호 · 고텐바 아울렛',
+    route: '꿈의 대교 → 호텔 → 야마나카호 → 고텐바 프리미엄 아울렛 → 렌터카 반납 → 호텔',
     stops: [
-      { t: '6:15', h: '꿈의 대교 일출', n: '일출 약 6:40. 다리 아래 무료 주차장은 약 17대라 6시 전에 도착하세요. 〒416-0931 富士市蓼原786-24', tag: ['warn', '주차 17대'], b: [m('꿈의 대교', '富士山夢の大橋 静岡県富士市蓼原'), p('무료 주차장', '静岡県富士市蓼原786-24')] },
-      { t: '7:30', h: '호텔 복귀, 아침, 체크아웃', n: '', b: [m('호텔', 'ホテル西村 静岡県富士市永田町1丁目149')] },
-      { t: '8:15', h: '출발 → 오이시 공원', n: '약 1시간 30분', b: [] },
-      { t: '10:00', h: '오이시 공원', n: '후지산 뷰. 山梨県南都留郡富士河口湖町大石2585. 주차 요금은 지도에서 확인하세요.', b: [m('공원', '大石公園 山梨県南都留郡富士河口湖町大石2585'), p('주차장', '大石公園 駐車場 山梨県南都留郡富士河口湖町大石')] },
-      { t: '11:00', h: '가와구치코 점심 (호토)', n: '예: ほうとう不動 北本店. 영업시간을 확인하세요.', b: [m('식당', 'ほうとう不動 北本店 河口湖')] },
-      { t: '12:30', h: '야마나카호 백조', n: '약 80대. 山中湖村平野322-2. 백조 시기는 山中湖村観光課 0555-62-9977에 문의하세요.', tag: ['opt', '지연 시 생략'], b: [m('공원', '長池親水公園 山梨県南都留郡山中湖村平野322-2'), p('주차장', '長池親水公園 駐車場 山中湖村平野322-2')] },
-      { t: '13:45', h: '출발 → 시즈오카', n: '약 2시간 15분', b: [] },
-      { t: '~16:00', h: '주유 (만땅 반납)', n: '렌터카 영업소 근처 주유소', b: [m('주유소', '静岡駅 周辺 ガソリンスタンド')] },
-      { t: '17:15', h: 'ORIX 렌터카 반납', n: '18:00 마감. 이 일정에서 가장 중요한 시간이에요.', tag: ['warn', '18:00 마감'], b: [m('렌터카', '11-10 Miyukicho, Aoi Ward, Shizuoka, 420-0857')] },
-      { t: '18:00', h: 'Prezio Ekinan 체크인', n: '静岡県静岡市駿河区南町13-21 · 남쪽 출구 도보 약 2분', b: [m('호텔', 'しずてつホテルプレジオ静岡駅南 静岡県静岡市駿河区南町13-21')] },
-      { t: '저녁', h: '돈키호테 静岡両替町店', n: '새벽 3시까지 영업. 저녁 식사 후 쇼핑하기 좋아요.', b: [m('돈키호테', 'ドン・キホーテ 静岡両替町店')] }
+      { t: '6:15', h: '꿈의 대교 일출 (우천 시 생략)', n: '일출 약 6:40. 다리 아래 무료 주차장은 약 17대라 6시 전에 도착하세요. 〒416-0931 富士市蓼原786-24', tag: ['warn', '주차 17대'], b: [m('꿈의 대교', '富士山夢の大橋 静岡県富士市蓼原'), p('무료 주차장', '静岡県富士市蓼原786-24')] },
+      { go: [['car','5분']], t: '7:30', h: '호텔 복귀, 아침, 체크아웃', n: '', b: [m('호텔', 'ホテル西村 静岡県富士市永田町1丁目149')] },
+      { go: [['car','1시간 30분']], t: '9:45', h: '야마나카호 백조', n: '', b: [m('공원', '長池親水公園 山梨県南都留郡山中湖村平野322-2'), p('주차장', '長池親水公園 駐車場 山中湖村平野322-2')] },
+      { go: [['car','35분']], t: '11:40', h: '고텐바 프리미엄 아울렛', n: '점심과 쇼핑. 시즈오카까지 약 2시간이라 14:30에는 출발해야 해요.', tag: ['warn', '14:30 출발'], b: [m('아울렛', '御殿場プレミアム・アウトレット'), p('주차장', '御殿場プレミアム・アウトレット 駐車場')] },
+      { go: [['car','2시간']], t: '~16:30', h: '주유 (만땅 반납)', n: '렌터카 영업소 근처 주유소', b: [m('주유소', '静岡駅 周辺 ガソリンスタンド')] },
+      { go: [['car','10분']], t: '17:15', h: 'ORIX 렌터카 반납', n: '18:00 마감. 이 일정에서 가장 중요한 시간이에요.', tag: ['warn', '18:00 마감'], b: [m('렌터카', '11-10 Miyukicho, Aoi Ward, Shizuoka, 420-0857')] },
+      { go: [['walk','6분']], t: '18:00', h: 'Prezio Ekinan 체크인', n: '静岡県静岡市駿河区南町13-21 · 남쪽 출구 도보 2분', b: [m('호텔', 'しずてつホテルプレジオ静岡駅南 静岡県静岡市駿河区南町13-21')] }
     ] },
-  { id: 'd4', nav: '12/15', title: '12/15 (화)', sub: '출국',
-    route: '체크아웃 → 미호노 마츠바라 또는 백화점 쇼핑',
+  { id: 'd4', nav: '12/15', title: '12/15 (화)', sub: '쇼핑 · 출국',
+    route: '체크아웃 → 신시즈오카 세노바 → 로프트 → 시즈오카 파르쉐 → 점심',
     stops: [
-      { t: '~9:00', h: '체크아웃, 짐은 코인로커', n: '시즈오카역 코인로커', b: [m('시즈오카역', '静岡駅')] },
-      { t: '9:00', h: '선택 A: 미호노 마츠바라', n: 'JR로 시미즈역 약 13분, 이후 버스. 오전이 후지산이 선명해요.', tag: ['opt', '선택'], b: [m('미호노 마츠바라', '三保松原'), m('시미즈역', '清水駅')] },
-      { t: '9:00', h: '선택 B: 시내 백화점 쇼핑', n: '시즈오카역 주변에 모여 있어요. 영업 시작은 보통 10시예요.', tag: ['opt', '선택'], b: [m('시즈오카 파르코', '静岡パルコ'), m('시즈오카 이세탄', '静岡伊勢丹'), m('신시즈오카 세노바', '新静岡セノバ'), m('돈키호테 新静岡駅前店', 'ドン・キホーテ 新静岡駅前店 けやきプラザ')] },
+      { t: '~9:30', h: '체크아웃, 짐은 코인로커', n: '시즈오카역 코인로커', b: [m('시즈오카역', '静岡駅')] },
+      { go: [['walk','7분']], t: '10:00', h: '신시즈오카 세노바', n: '', b: [m('세노바', '新静岡セノバ')] },
+      { go: [['walk','5분']], t: '11:00', h: '로프트 (시즈오카 파르코)', n: '静岡パルコ 안 · 静岡市葵区紺屋町6-7', b: [m('로프트', '静岡パルコ ロフト 静岡市葵区紺屋町6-7')] },
+      { go: [['walk','5분']], t: '12:00', h: '시즈오카 파르쉐', n: '시즈오카역 건물 안 · 黒金町49', b: [m('파르쉐', '静岡パルシェ 静岡市葵区黒金町49')] },
+      { go: [['walk','10분']], t: '13:00', h: '점심: 파파토레 히비키?', n: '이루 파파토레 히비키(イル・パパトーレ響). 静岡市葵区七間町10-15 2F, 2025년 3월에 이전한 주소예요. 함박스테이크가 유명하고, 나폴리탄은 확인하지 못했어요.', tag: ['opt', '후보'], b: [m('식당', 'イル・パパトーレ響 静岡市葵区七間町10-15')] },
       { t: '19:00', h: '비행기 출발', n: '', b: [] }
     ] }
 ];
@@ -259,31 +314,36 @@ const cafes = [
 
 const LIVE = !!window.L && (/(^|\.)github\.io$/.test(location.hostname) || location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.protocol === 'file:' || /[?&]live/.test(location.search));
 const COORD = {
-  'd1|후지산 시즈오카 공항 도착': [34.7965, 138.1841, 'far'], 'd1|공항버스 → 시즈오카역': [34.97179, 138.38899], 'd1|KOKO HOTEL 체크인': [34.97319, 138.38033],
-  'd1|아오바 오뎅거리': [34.97212, 138.38167], 'd1|세븐일레븐': [34.97174, 138.38257], 'd1|패밀리마트': [34.97249, 138.38078],
-  'd2|KOKO HOTEL 체크아웃': [34.97319, 138.38033], 'd2|스타벅스 테이크아웃': [34.97391, 138.38644], 'd2|ORIX 렌터카 시즈오카 에키마에점': [34.97355, 138.38939],
-  'd2|시라이토 폭포 주차장': [35.31346, 138.58773], 'd2|점심: Hiraishiya (平石屋)': [35.31355, 138.58828], 'd2|시라이토 폭포': [35.31299, 138.58722],
-  'd2|타누키 호수': [35.34017, 138.55544], 'd2|Hotel Nishimura 체크인': [35.16032, 138.677],
-  'd3|꿈의 대교 일출': [35.1523, 138.6763], 'd3|호텔 복귀, 아침, 체크아웃': [35.16032, 138.677], 'd3|오이시 공원': [35.5194, 138.7421],
-  'd3|가와구치코 점심 (호토)': [35.4986, 138.7683], 'd3|야마나카호 백조': [35.4270, 138.8714], 'd3|ORIX 렌터카 반납': [34.97355, 138.38939],
-  'd3|Prezio Ekinan 체크인': [34.970085, 138.39064], 'd3|돈키호테 静岡両替町店': [34.97266, 138.38438],
-  'd4|체크아웃, 짐은 코인로커': [34.97179, 138.38899], 'd4|선택 A: 미호노 마츠바라': [35.0015, 138.5176], 'd4|선택 B: 시내 백화점 쇼핑': [34.97272, 138.38562]
+  'd1|시즈오카역': [34.97179, 138.38899], 'd1|KOKO HOTEL 체크인': [34.97319, 138.38033], 'd1|아오바 오뎅거리': [34.97212, 138.38167], 'd1|세븐일레븐': [34.97174, 138.38257], 'd1|패밀리마트': [34.97249, 138.38078],
+  'd2|KOKO HOTEL 체크아웃': [34.97319, 138.38033], 'd2|스타벅스 테이크아웃': [34.97391, 138.38644], 'd2|ORIX 렌터카 픽업': [34.97355, 138.38939],
+  'd2|미호노 마츠바라 (우천 시 생략)': [34.9947, 138.5238], 'd2|점심: 시미즈 어시장 참치덮밥': [35.020542, 138.489502], 'd2|타누키 호수': [35.34017, 138.55544],
+  'd2|시라이토 폭포': [35.31299, 138.58722], 'd2|이온몰 후지미야': [35.220619, 138.61351], 'd2|돈키호테 UNY 후지추오점': [35.164864, 138.659836], 'd2|Hotel Nishimura 체크인': [35.16032, 138.677],
+  'd3|꿈의 대교 일출 (우천 시 생략)': [35.1523, 138.6763], 'd3|호텔 복귀, 아침, 체크아웃': [35.16032, 138.677], 'd3|야마나카호 백조': [35.4270, 138.8714],
+  'd3|고텐바 프리미엄 아울렛': [35.3075, 138.9631], 'd3|ORIX 렌터카 반납': [34.97355, 138.38939], 'd3|Prezio Ekinan 체크인': [34.970085, 138.39064],
+  'd4|체크아웃, 짐은 코인로커': [34.97179, 138.38899], 'd4|신시즈오카 세노바': [34.9755, 138.38718], 'd4|로프트 (시즈오카 파르코)': [34.972866, 138.385696],
+  'd4|시즈오카 파르쉐': [34.971794, 138.388901], 'd4|점심: 파파토레 히비키?': [34.972893, 138.381042]
 };
 days.forEach(d => { let no = 0; d.stops.forEach(s => { const c = COORD[d.id + '|' + s.h]; if (c) { s.ll = c; s.no = ++no; } }); });
 const MAPIMG = {
-  d1: [['map-d1.jpg', '', ['시즈오카역 (공항버스 도착)', 'KOKO HOTEL 체크인', '아오바 오뎅거리', '세븐일레븐', '패밀리마트', '호텔로 복귀 (2번과 같은 곳)']]],
-  d2: [['map-d2.jpg', '', ['시즈오카역 앞: 호텔 체크아웃, 스타벅스, ORIX 수령', '시라이토 폭포: 주차, Hiraishiya 점심, 폭포', '타누키 호수: 산책, 일몰 직전 후지산', 'Hotel Nishimura 체크인 (후지시)']]],
-  d3: [['map-d3.jpg', '', ['꿈의 대교 일출, 호텔 아침, 체크아웃', '오이시 공원, 가와구치코 점심', '야마나카호 백조 (지연되면 생략)', '주유 후 ORIX 렌터카 반납 (18:00 마감), 이후 Prezio 체크인, 돈키호테']]],
-  d4: [['map-d4.jpg', '', ['시즈오카역. 파르코, 이세탄, 세노바는 도보권', '선택 A: 미호노 마츠바라 (점선)']]]
+  d1: [['map-d1.jpg', '', ['KOKO HOTEL 체크인', '아오바 오뎅거리', '세븐일레븐', '패밀리마트', '호텔로 복귀 (1번과 같은 곳)']]],
+  d2: [['map-d2.jpg', '', ['시즈오카: 호텔 체크아웃, 스타벅스, ORIX 렌터카 픽업', '미호노 마츠바라 (우천 시 생략)', '시미즈 어시장: 참치덮밥 점심', '타누키 호수', '시라이토 폭포', '이온몰 후지미야 (+ 근처 돈키호테?)', 'Hotel Nishimura 체크인 (후지시)']]],
+  d3: [['map-d3.jpg', '', ['꿈의 대교 일출 (우천 시 생략), 이어서 호텔 복귀와 체크아웃', '야마나카호 백조', '고텐바 프리미엄 아울렛', '주유 후 ORIX 렌터카 반납 (18:00 마감), 이후 Prezio 체크인']]],
+  d4: [['map-d4.jpg', '', ['Prezio 체크아웃', '신시즈오카 세노바', '로프트 (시즈오카 파르코 안)', '시즈오카 파르쉐 (역 건물)', '점심: 파파토레 히비키?']]]
 };
 function mapSvg(id) {
   const list = MAPIMG[id];
   if (!list || LIVE) return '';
   return list.map(m => `<figure class="mapfig"><img class="map" src="images/${m[0]}" alt="${id} ${m[1]}" loading="lazy">
-    <ol class="maplegend">${m[2].map((t, i) => `<li><b>${i + 1}</b>${t}</li>`).join('')}</ol></figure>`).join('') +
-    `<p class="mapnote">점 위치는 대략적이고, 선은 직선이라 실제 도로와 달라요. 지도 © OpenStreetMap contributors</p>`;
+    </figure>`).join('') ;
 }
 
+const GOI = c => `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${c}</svg>`;
+const GO = {
+  walk: GOI('<path d="M13.5 5.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM9.8 8.9 7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3A7.3 7.3 0 0 0 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7z"/>'),
+  car: GOI('<path d="M5 11l1.6-4.4A2 2 0 0 1 8.5 5h7a2 2 0 0 1 1.9 1.6L19 11a2 2 0 0 1 1 1.7V17a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1H6v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4.3A2 2 0 0 1 5 11zm2.2 0h9.6l-1-3H8.2zM6.5 13.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm11 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/>'),
+  bus: GOI('<path d="M4 16c0 .9.4 1.7 1 2.2V20a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h8v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1.8c.6-.5 1-1.3 1-2.2V6c0-3.5-3.6-4-8-4S4 2.5 4 6v10zm3.5 1a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm9 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM18 11H6V6h12v5z"/>')
+};
+const GOT = {walk: '도보', car: '자동차', bus: '버스'};
 const nav = document.getElementById('nav');
 const app = document.getElementById('app');
 const link = (h, t, c) => `<a class="btn ${c || ''}" href="${h}" target="_blank" rel="noopener">${t}</a>`;
@@ -294,18 +354,17 @@ const btnHtml = b => {
   return `<span class="pair">${a}<button type="button" class="copy" data-q="${b.q.replace(/"/g, '&quot;')}" aria-label="${b.label} 검색어 복사">복사</button></span>`;
 };
 
-nav.innerHTML = [['stay', '숙소'], ...days.map(d => [d.id, d.nav]), ['food', '맛집'], ['shop', '편의점']].map(([id, t]) => `<a href="#${id}">${t}</a>`).join('');
+nav.innerHTML = [...days.map(d => [d.id, d.nav]), ['food', '맛집']].map(([id, t]) => `<a href="#${id}">${t}</a>`).join('');
 
-let html = `<section id="stay"><h2>숙소</h2>` + stays.map(s => `
-  <div class="card stay"><span>${s[0]}</span><b>${s[1]}</b><span>${s[2]}</span>
-  <div class="btns">${link(M(s[3]), '지도 열기')}</div></div>`).join('') + `</section>`;
+let html = '';
 
 days.forEach(d => {
-  html += `<section id="${d.id}"><h2>${d.title}<small>${d.sub}</small></h2><p class="route">${d.route}</p>` + mapSvg(d.id);
+  html += `<section id="${d.id}"><h2>${d.title}${d.sub ? `<small>${d.sub}</small>` : ''}</h2><p class="route">${d.route}</p>` + mapSvg(d.id);
   if (d.drive) html += `<div class="drive">${link(d.drive.href, d.drive.label)}</div>`;
-  html += `<div class="tl">` + d.stops.map(s => `
-    <div class="stop"><div class="time">${s.t}${LIVE && s.no ? `<span class="num">${s.no}</span>` : ''}</div>
-    <div class="card"${LIVE && s.ll ? ` data-ll="${s.ll[0]},${s.ll[1]}" data-d="${d.id}" data-no="${s.no}"` : ''}><h3>${s.tag ? `<span class="tag ${s.tag[0]}">${s.tag[1]}</span>` : ''}${s.h}</h3>
+  html += `<div class="tl">` + d.stops.map((s, i) => (s.go ? `
+    <div class="go"><div class="gl">${s.go.map(g => `<span class="gchip ${g[0]}"><span class="gm">${GO[g[0]]}${GOT[g[0]]}</span><span class="gv">${g[1]}</span></span>`).join('')}</div><div class="gn">${s.go.map(g => g[2] || '').filter(Boolean).join(' · ')}</div></div>` : '') + `
+    <div class="stop"><div class="time">${s.t}</div><div class="rail"><span class="dot"></span></div>
+    <div class="card"${LIVE && s.ll ? ` data-ll="${s.ll[0]},${s.ll[1]}" data-d="${d.id}" data-no="${s.no}"` : ''}><h3>${s.no ? `<span class="nb">${s.no}</span>` : ''}${s.tag ? `<span class="tag ${s.tag[0]}">${s.tag[1]}</span>` : ''}${s.h}</h3>
     ${s.n ? `<p class="note">${s.n}</p>` : ''}
     ${s.b.length ? `<div class="btns">${s.b.map(btnHtml).join('')}</div>` : ''}</div></div>`).join('') + `</div>`;
   if (d.extra === 'oden') {
@@ -319,22 +378,36 @@ days.forEach(d => {
       <li>3~4개씩 시키고 더 시키는 방식으로 먹어요. 꼬치 수로 계산하는 가게가 많아요.</li>
       <li>가게에 따라 <b>자릿세</b>를 받아요. 앉기 전에 확인하세요.</li></ul></details>`;
   }
-  if (d.id === 'd2') html += `<details><summary>타누키 호수 · 이 순서 팁</summary><ul class="tips">
-      <li>Hiraishiya가 15시까지라 점심을 낮 12시에 넣을 수 있는 순서예요.</li>
-      <li>후지산은 호수 동쪽에 보여요. 오후엔 햇빛이 정면에 닿아 밝게 보이고, 일몰 무렵엔 바람이 잦아드는 편이에요.</li>
-      <li>물에 비친 후지산은 바람 없는 이른 아침이 가장 선명해요. 오후 도착이라 반영은 바람에 달렸어요.</li>
+  if (d.id === 'd2') html += `<details><summary>이동 순서 팁</summary><ul class="tips">
+      <li>12월 일몰이 약 16:30이라, 시라이토 폭포는 16시 전후에 도착하는 게 좋아요.</li>
+      <li>미호노 마츠바라는 우천이면 빼고 시미즈 어시장으로 바로 가요.</li>
+      <li>타누키 호수에서 후지산은 호수 동쪽에 보여요. 오후엔 햇빛이 정면에 닿아 밝게 보여요.</li>
+      <li>물에 비친 후지산은 바람 없는 이른 아침이 가장 선명해요. 오후엔 반영이 바람에 달렸어요.</li>
       <li>구름에 가린 날은 12/14 아침 꿈의 대교가 만회 기회예요.</li></ul></details>`;
-  if (d.id === 'd3') html += `<p class="alert">오이시 공원 → 야마나카호 → 시즈오카 순서가 이동 거리가 가장 짧아요. 지연되면 야마나카호를 빼고, 반납 시간을 지키세요.</p>`;
+  if (d.id === 'd3') html += `<p class="alert">야마나카호와 아울렛에서 시간이 늘어지면 반납이 위험해요. 14:30 출발을 지키세요.</p>`;
   html += `</section>`;
 });
 
 html += `<section id="food"><h2>맛집 · 카페</h2><div class="card shops">` + cafes.map(o => `
   <div class="shop"><div><b>${o[0]}</b><span>${o[1]}</span></div>${link(M(o[2]), '지도')}</div>`).join('') + `</div></section>`;
-html += `<section id="shop"><h2>편의점 추천 메뉴<small>쇼핑 리스트</small></h2>
-  <div class="card mylist" id="mylist"></div>
-  <div class="chips" id="chips"></div>
-  <div class="grid" id="grid"></div>
-  <p class="note">메뉴 이름과 가격(세금 포함)은 사진 속 라벨 기준이에요. 매장과 시기에 따라 없을 수 있어요.</p></section>`;
+html += `<section id="shop"><h2>쇼핑</h2>
+  <div class="scats" id="scats"><button type="button" data-c="conv" aria-pressed="true">편의점</button><button type="button" data-c="donki" aria-pressed="false">돈키호테</button><button type="button" data-c="outlet" aria-pressed="false">아울렛</button></div>
+  <div class="spanel" id="sp-conv">
+    <div class="card mylist" id="mylist"></div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+    <p class="note">메뉴 이름과 가격(세금 포함)은 사진 속 라벨 기준이에요. 매장과 시기에 따라 없을 수 있어요.</p>
+  </div>
+  <div class="spanel" id="sp-donki" hidden>
+    <div class="card"><h3>돈키호테 UNY 후지추오점</h3><p class="note">12/13 18:30, 이온몰 다음 코스예요. 호텔에서 차로 5분. 〒416-0952 静岡県富士市青葉町625</p>
+      <div class="btns">${[m('돈키호테', '〒416-0952 静岡県富士市青葉町625 ドン・キホーテ UNY 富士中央店'), p('주차장', '〒416-0952 静岡県富士市青葉町625 駐車場')].map(btnHtml).join('')}</div></div>
+    <div class="card memo" data-key="shz-memo-donki"><b>돈키호테에서 살 것</b><form><input type="text" placeholder="사고 싶은 것 적기" maxlength="60"><button type="submit">추가</button></form><ul></ul></div>
+  </div>
+  <div class="spanel" id="sp-outlet" hidden>
+    <div class="card"><h3>고텐바 프리미엄 아울렛</h3><p class="note">12/14 11:40 도착, 14:30 출발. 시즈오카 반납 시간 때문에 시간을 지키세요. 御殿場市深沢1312</p>
+      <div class="btns">${[m('아울렛', '御殿場プレミアム・アウトレット'), p('주차장', '御殿場プレミアム・アウトレット 駐車場')].map(btnHtml).join('')}</div></div>
+    <div class="card memo" data-key="shz-memo-outlet"><b>아울렛에서 볼 것</b><form><input type="text" placeholder="브랜드나 사고 싶은 것 적기" maxlength="60"><button type="submit">추가</button></form><ul></ul></div>
+  </div></section>`;
 
 const STORES = {fm: '패밀리마트', ls: '로손', se: '세븐일레븐'};
 const items = [
@@ -373,6 +446,66 @@ function renderShop() {
 
 app.innerHTML = html;
 renderShop();
+function placeChips() {
+  document.querySelectorAll('.tl').forEach(tl => {
+    const base = tl.getBoundingClientRect().top;
+    tl.querySelectorAll('.go').forEach(g => {
+      const a = g.previousElementSibling && g.previousElementSibling.querySelector('.dot');
+      const b = g.nextElementSibling && g.nextElementSibling.querySelector('.dot');
+      const gl = g.querySelector('.gl');
+      if (!a || !b || !gl) return;
+      const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+      gl.style.top = (((ra.top + ra.height / 2) + (rb.top + rb.height / 2)) / 2 - base) + 'px';
+    });
+  });
+}
+
+
+function renderMemo(box) {
+  const key = box.dataset.key; let list = [];
+  try { list = JSON.parse(localStorage.getItem(key) || '[]'); } catch (err) {}
+  box._list = list;
+  box.querySelector('ul').innerHTML = list.map((it, i) => `<li class="${it.d ? 'done' : ''}"><label><input type="checkbox" data-i="${i}" ${it.d ? 'checked' : ''}><span>${it.t.replace(/</g, '&lt;')}</span></label><button type="button" data-del="${i}" aria-label="삭제">×</button></li>`).join('');
+}
+function saveMemo(box) { try { localStorage.setItem(box.dataset.key, JSON.stringify(box._list)); } catch (err) {} renderMemo(box); }
+document.querySelectorAll('.memo').forEach(renderMemo);
+document.getElementById('shop').addEventListener('click', ev => {
+  const c = ev.target.closest('#scats button');
+  if (c) {
+    document.querySelectorAll('#scats button').forEach(b => b.setAttribute('aria-pressed', String(b === c)));
+    ['conv', 'donki', 'outlet'].forEach(k => { document.getElementById('sp-' + k).hidden = k !== c.dataset.c; });
+    return;
+  }
+  const del = ev.target.closest('[data-del]');
+  if (del) { const box = del.closest('.memo'); box._list.splice(Number(del.dataset.del), 1); saveMemo(box); }
+});
+document.getElementById('shop').addEventListener('change', ev => {
+  const cb = ev.target.closest('.memo input[type=checkbox]');
+  if (cb) { const box = cb.closest('.memo'); box._list[Number(cb.dataset.i)].d = cb.checked; saveMemo(box); }
+});
+document.getElementById('shop').addEventListener('submit', ev => {
+  const f = ev.target.closest('.memo form'); if (!f) return;
+  ev.preventDefault();
+  const inp = f.querySelector('input'), t = inp.value.trim(); if (!t) return;
+  const box = f.closest('.memo'); box._list.push({t, d: false}); inp.value = ''; saveMemo(box);
+});
+function setTab(t, top) {
+  const shop = t === 'shop';
+  document.querySelectorAll('#app > section').forEach(sec => { sec.hidden = (sec.id === 'shop') !== shop; });
+  document.querySelector('nav').hidden = shop;
+  document.querySelectorAll('.tabbar button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
+  document.documentElement.dataset.tab = t;
+  if (top !== false) window.scrollTo(0, 0);
+  if (!shop) { placeChips(); if (window.shzMap) setTimeout(() => window.shzMap.invalidateSize(), 50); }
+  try { history.replaceState(null, '', shop ? '#shop' : location.pathname + location.search); } catch (err) {}
+}
+document.querySelector('.tabbar').addEventListener('click', ev => { const b = ev.target.closest('button[data-tab]'); if (b) setTab(b.dataset.tab); });
+setTab(location.hash === '#shop' ? 'shop' : 'plan', false);
+placeChips();
+window.addEventListener('load', placeChips);
+window.addEventListener('resize', placeChips);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeChips);
+if (window.ResizeObserver) new ResizeObserver(placeChips).observe(app);
 app.addEventListener('click', ev => {
   const sb = ev.target.closest('.segbtn');
   if (sb) {
@@ -407,7 +540,9 @@ if (LIVE) {
   const map = L.map(box, {zoomControl: false, zoomAnimation: true, fadeAnimation: false, markerZoomAnimation: false, preferCanvas: true}).setView([35.1, 138.6], 9);
   L.control.zoom({position: 'bottomright'}).addTo(map);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, updateWhenIdle: false, keepBuffer: 4, attribution: '© OpenStreetMap contributors'}).addTo(map);
+  window.shzMap = map;
   const layer = L.layerGroup().addTo(map);
+  map.on('zoomend', () => box.classList.toggle('zlo', map.getZoom() < 12));
   let markers = {}, curDay = null;
   const setPad = () => { document.documentElement.style.scrollPaddingTop = (document.querySelector('nav').offsetHeight + 8) + 'px'; };
   function showDay(id) {
@@ -421,8 +556,22 @@ if (LIVE) {
       markers[s.no] = {mk, s};
       if (s.ll[2] !== 'far') { line.push([s.ll[0], s.ll[1]]); fit.push([s.ll[0], s.ll[1]]); }
     });
-    if (line.length > 1) L.polyline(line, {color: '#d63c28', weight: 3, opacity: .85, dashArray: '6 8'}).addTo(layer);
-    if (fit.length) map.fitBounds(fit, {padding: [34, 34], maxZoom: 15});
+    if (line.length > 1) L.polyline(line, {color: '#ef6a4b', weight: 3.5, opacity: .9, dashArray: '6 8'}).addTo(layer);
+    const mins = t => { const h = /(\d+)시간/.exec(t), mm = /(\d+)분/.exec(t); return (h ? +h[1] * 60 : 0) + (mm ? +mm[1] : 0); };
+    const fmt = n => n >= 60 ? Math.floor(n / 60) + '시간' + (n % 60 ? ' ' + (n % 60) + '분' : '') : n + '분';
+    const numbered = d.stops.map((st, ix) => [st, ix]).filter(x => x[0].ll && x[0].ll[2] !== 'far');
+    for (let k = 1; k < numbered.length; k++) {
+      const [ps, pi] = numbered[k - 1], [cs, ci] = numbered[k];
+      const chips = d.stops.slice(pi + 1, ci + 1).flatMap(x => x.go || []);
+      const by = {}; let tot = 0;
+      chips.forEach(g => { const n = mins(g[1]); by[g[0]] = (by[g[0]] || 0) + n; tot += n; });
+      const mode = Object.keys(by).sort((x, y) => by[y] - by[x])[0];
+      const text = ps.no + '→' + cs.no + (tot ? '<span class="segt"> ' + GOT[mode] + ' ' + fmt(tot) + '</span>' : '');
+      const mid = [(ps.ll[0] + cs.ll[0]) / 2, (ps.ll[1] + cs.ll[1]) / 2];
+      L.marker(mid, {interactive: false, zIndexOffset: -500, icon: L.divIcon({className: '', html: '<span class="segl">' + text + '</span>', iconSize: [0, 0]})}).addTo(layer);
+    }
+    box.classList.toggle('zlo', false);
+    if (fit.length) map.fitBounds(fit, {padding: [40, 40], maxZoom: 17});
   }
   function select(id, no, scroll) {
     showDay(id);
@@ -438,6 +587,7 @@ if (LIVE) {
     o.mk.openTooltip();
   }
   function onScroll() {
+    if (document.documentElement.dataset.tab === 'shop') return;
     const off = document.querySelector('nav').offsetHeight + 60;
     let cur = days[0].id;
     days.forEach(d => { if (document.getElementById(d.id).getBoundingClientRect().top <= off) cur = d.id; });
