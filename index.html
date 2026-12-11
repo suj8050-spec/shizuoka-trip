@@ -147,16 +147,16 @@ footer{max-width:640px;margin:0 auto;padding:0 16px 40px;color:var(--sub);font-s
 
 .tl{position:relative;display:flex;flex-direction:column;gap:0}
 .tl::before{content:"";position:absolute;left:var(--rx);top:22px;bottom:22px;width:2px;background:var(--line)}
-.tl{--rx:calc(var(--tw) + 7px)}
-:root{--tw:74px}
-.stop{display:grid;grid-template-columns:var(--tw) 28px 1fr;gap:0;position:relative}
+.tl{--rx:calc(var(--tw) + var(--rw) / 2 - 1px)}
+:root{--tw:56px;--rw:28px}
+.stop{display:grid;grid-template-columns:var(--tw) var(--rw) 1fr;gap:0;position:relative}
 .stop .card{margin-left:6px;margin-bottom:0}.stop{padding-bottom:2px}
-.time{display:block;text-align:right;padding:14px 8px 0 0;line-height:1.3}
+.time{display:block;text-align:right;padding:14px 6px 0 0;line-height:1.3}
 .rail{display:flex;justify-content:center;padding-top:14px;position:relative;z-index:1}
 .dot{width:12px;height:12px;border-radius:50%;background:var(--fuji);border:2px solid var(--bg);margin-top:5px;box-shadow:0 0 0 2px var(--line)}
 .dot.n{width:26px;height:26px;margin-top:-1px;display:flex;align-items:center;justify-content:center;color:var(--bg);font-size:12px;font-weight:700;border:2px solid var(--card);box-shadow:none}
-.go{display:grid;grid-template-columns:var(--tw) 28px 1fr;min-height:22px;align-items:center}
-.go .gl{position:absolute;left:0;width:calc(var(--tw) - 8px);transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-end;gap:4px;z-index:2}
+.go{display:grid;grid-template-columns:var(--tw) var(--rw) 1fr;min-height:22px;align-items:center}
+.go .gl{position:absolute;left:0;width:calc(var(--tw) - 6px);transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-end;gap:4px;z-index:2}
 .go .gn{grid-column:3;font-size:12.5px;color:var(--sub);padding-left:6px}
 .gchip{display:inline-flex;flex-direction:column;align-items:center;font-size:11.5px;line-height:1.25;padding:3px 7px;border-radius:10px;background:var(--card);border:1px solid var(--line);color:var(--sub);text-align:center;font-weight:500}
 .gchip{word-break:keep-all;max-width:100%}
@@ -164,7 +164,7 @@ footer{max-width:640px;margin:0 auto;padding:0 16px 40px;color:var(--sub);font-s
 .gchip .gv{font-variant-numeric:tabular-nums}
 .gchip.car{color:var(--car);border-color:var(--car);background:var(--car-bg)}
 .gchip.bus{color:var(--tea);border-color:var(--tea);background:var(--tea-bg)}
-@media (max-width:380px){:root{--tw:68px}.stop,.go{grid-template-columns:var(--tw) 24px 1fr}}
+@media (max-width:380px){:root{--tw:52px;--rw:24px}}
 .segl{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;background:rgba(255,255,255,.92);border:1px solid #ef6a4b;color:#b8432a;font:600 10.5px var(--sans);padding:1px 6px;border-radius:9px}
 .zlo .segt{display:none}
 
@@ -470,7 +470,7 @@ days.forEach(d => {
   html += `<section id="${d.id}"><h2>${d.title}${d.sub ? `<small>${d.sub}</small>` : ''}</h2><div class="wx" id="wx-${d.id}" hidden></div><p class="route">${d.route}</p>` + mapSvg(d.id);
   if (d.drive) html += `<div class="drive">${link(d.drive.href, d.drive.label)}</div>`;
   html += `<div class="tl">` + d.stops.map((s, i) => (s.go ? `
-    <div class="go"><div class="gl">${s.go.map(g => `<span class="gchip ${g[0]}"><span class="gm">${GO[g[0]]}${GOT[g[0]]}</span><span class="gv">${g[1]}</span></span>`).join('')}</div><div class="gn">${s.go.map(g => g[2] || '').filter(Boolean).join(' · ')}</div></div>` : '') + `
+    <div class="go"><div class="gl">${s.go.map(g => `<span class="gchip ${g[0]}" title="${GOT[g[0]]}" aria-label="${GOT[g[0]]} ${g[1]}"><span class="gm">${GO[g[0]]}</span><span class="gv">${g[1]}</span></span>`).join('')}</div><div class="gn">${s.go.map(g => g[2] || '').filter(Boolean).join(' · ')}</div></div>` : '') + `
     <div class="stop"><div class="time">${s.t}</div><div class="rail"><span class="dot"></span></div>
     <div class="card"${LIVE && s.ll ? ` data-ll="${s.ll[0]},${s.ll[1]}" data-d="${d.id}" data-no="${s.no}"` : ''}><h3>${s.no ? `<span class="nb">${s.no}</span>` : ''}${s.tag ? `<span class="tag ${s.tag[0]}">${s.tag[1]}</span>` : ''}${s.h}</h3>
     ${s.n ? `<p class="note">${s.n}</p>` : ''}
