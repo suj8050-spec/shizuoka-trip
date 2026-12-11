@@ -191,6 +191,63 @@ footer{padding-bottom:96px}
 .memo li.done span{text-decoration:line-through;color:var(--sub)}
 .memo li button{border:0;background:transparent;color:var(--sub);font-size:18px;min-width:36px;min-height:36px;cursor:pointer}
 
+.scats{overflow-x:auto;padding-bottom:2px}
+.scats button{flex:0 0 auto;padding:0 16px}
+.item.g img{object-fit:contain;background:#fff;padding:6px}
+.item .lk{margin-top:4px;min-height:38px;justify-content:center;font-size:13px;padding:6px 10px}
+.item .price small{font-weight:400;color:var(--sub);font-size:12px}
+.store.dk{--c:#e0a100}.store.kd{--c:#b5651d}.store.mj{--c:#7a6a5a}
+.gnote{margin:0;font-size:13.5px;color:var(--sub)}
+.info h3{margin:0 0 6px;font-size:16px}
+.info ol{margin:6px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+.info .btns{margin-top:10px}
+.qrslot{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.qrslot:first-of-type{border-top:0}
+.qrslot b{font-size:14.5px}
+.qrimg{width:100%;max-width:320px;align-self:center;border-radius:10px;border:1px solid var(--line);background:#fff;display:block}
+.qrbtns{display:flex;gap:8px;flex-wrap:wrap}
+.qrbtns label,.qrbtns button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--fuji);background:transparent;color:var(--fuji);font:600 14px var(--sans);cursor:pointer}
+.qrbtns input{display:none}
+.memo .mh{font-size:13px;color:var(--sub);margin-top:4px}
+
+.scats button.gray{color:#6b7280;border-color:#c5cad3}
+.scats button.gray[aria-pressed="true"]{background:#6b7280;border-color:#6b7280;color:#fff}
+.dg{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:15px;font-weight:700;color:var(--fuji)}
+.dg:first-of-type{border-top:0;margin-top:4px}
+.dl{display:flex;flex-direction:column;padding:6px 14px}
+.dl h3{margin:8px 0 2px;font-size:16px}
+.dr{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.dr:first-of-type{border-top:0}
+.dn{display:flex;flex-direction:column;gap:1px;line-height:1.35}
+.dn em{font-style:normal;font-size:12px;font-weight:700;color:var(--fuji)}
+.dn b{font-size:15.5px}
+.dmr{display:flex;gap:6px}
+.dr .dm{flex:1;min-width:0;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:14.5px var(--sans);background:var(--bg);color:var(--ink)}
+.dmr button{flex:0 0 auto;min-height:40px;padding:0 12px;border-radius:10px;font:600 13.5px var(--sans);cursor:pointer;border:1px solid var(--fuji);background:var(--fuji);color:var(--bg)}
+.dnl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.dnl li{display:flex;align-items:flex-start;gap:8px;background:var(--tea-bg);border-radius:10px;padding:8px 6px 8px 12px;font-size:14.5px;line-height:1.45}
+.dnl li span{flex:1;min-width:0;word-break:break-word}
+.dnl li button{flex:0 0 auto;border:0;background:transparent;color:var(--sub);font-size:19px;line-height:1;min-width:30px;min-height:28px;cursor:pointer}.dr .dm::placeholder{color:var(--sub);opacity:.8}
+header{overflow:hidden}
+.wxfx{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s}
+.rainfx{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:0;transition:opacity .6s;background-image:linear-gradient(105deg,transparent 46%,rgba(120,145,180,.5) 49%,transparent 52%),linear-gradient(105deg,transparent 46%,rgba(120,145,180,.38) 49%,transparent 52%);background-size:60px 90px,38px 64px;animation:rainfall .7s linear infinite}
+@keyframes rainfall{from{background-position:0 0,0 0}to{background-position:-24px 180px,-14px 128px}}
+html[data-fx="rain"] .rainfx{opacity:.28}
+header[data-wx="rain"] .wxfx{opacity:1;background-image:linear-gradient(105deg,transparent 46%,rgba(255,255,255,.75) 49%,transparent 52%),linear-gradient(105deg,transparent 46%,rgba(255,255,255,.5) 49%,transparent 52%);background-size:46px 70px,28px 46px;animation:rainfall .55s linear infinite}
+header[data-wx="snow"] .wxfx{opacity:1;background-image:radial-gradient(circle,#fff 0 2px,transparent 3px),radial-gradient(circle,#fff 0 1.5px,transparent 2.5px);background-size:48px 52px,31px 37px;animation:snowfall 4s linear infinite}
+@keyframes snowfall{from{background-position:0 0,0 0}to{background-position:14px 104px,-10px 74px}}
+header[data-wx="cloud"]{--sky1:#b4c3d6;--sky2:#eef0f3;--hero-ink:#1d3350;--hero-sub:#3f5878;--sun:rgba(255,255,255,0);--mt:#6f86b0;--cloud:#ffffff}
+header[data-wx="cloud"] .cl{opacity:.95}
+header[data-wx="rain"]{--sky1:#7b8fa8;--sky2:#c3ccd8;--hero-ink:#15283f;--hero-sub:#2c4466;--sun:rgba(255,255,255,0);--mt:#5d759f;--cloud:#8997ad}
+header[data-wx="rain"] .cl{opacity:.95}
+header[data-wx="snow"]{--sky1:#b9c9de;--sky2:#eef2f8;--sun:rgba(255,255,255,0);--cloud:#ffffff;--mt:#7d93b8}
+header .hero{position:relative;z-index:1}
+.wx{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;color:var(--sub);margin-top:-4px}
+.wx b{color:var(--ink);font-size:14.5px}
+.wx .wi{font-size:18px;line-height:1}
+.wx .rp{color:var(--fuji);font-weight:600}
+@media (prefers-reduced-motion:reduce){.rainfx,header[data-wx] .wxfx{animation:none}}
+
 .card{box-shadow:0 2px 10px rgba(43,125,233,.08);border-radius:14px}
 .stop .card{border-left:4px solid var(--tea)}
 .btn{box-shadow:0 1px 3px rgba(43,125,233,.25)}
@@ -201,10 +258,21 @@ h2{color:var(--ink)}
 h2::before{content:"";display:inline-block;width:6px;height:18px;border-radius:3px;background:var(--tea);margin-right:8px;vertical-align:-2px}
 .tabbar{box-shadow:0 -4px 16px rgba(43,125,233,.08)}
 header::after{height:12px}
+.tx .txs{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.tx h4{margin:0 0 8px;font-size:15px;color:var(--fuji)}
+.tx ul,.tx ol{margin:6px 0 10px;padding-left:20px}
+.tx li{margin:5px 0;line-height:1.55}
+.tx p{margin:6px 0}
+.tx img{display:block;width:100%;max-width:420px;border-radius:12px;border:1px solid var(--line);margin:10px 0}
+.tx code{background:var(--bg);padding:1px 6px;border-radius:6px;font-size:13px;word-break:break-all}
+:root{--strip:72px}
+header{position:sticky;top:calc(var(--strip) - var(--hh,245px));z-index:6}
+nav{top:var(--strip)}
 </style>
 </head>
 <body>
 <header>
+  <div class="wxfx" aria-hidden="true"></div>
   <div class="hero">
     <div class="hero-text">
       <h1>시즈오카 여행 지도</h1>
@@ -223,12 +291,14 @@ header::after{height:12px}
     </svg>
   </div>
 </header>
+<div class="rainfx" aria-hidden="true"></div>
 <nav><div class="in" id="nav"></div><div class="live" id="livemap" hidden></div></nav>
 <main id="app"></main>
-<footer>영업시간, 버스 시간표, 주차 요금은 출발 전에 한 번 더 확인하세요. 지도 버튼이 안 열리면 "복사"를 눌러 구글맵 검색창에 붙여넣으세요. 카카오톡 안에서 열었다면 사파리나 크롬으로 다시 열어 보세요.</footer>
+
 <div class="tabbar" role="tablist"><div class="in">
   <button type="button" role="tab" id="tab-plan" data-tab="plan" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>일정</button>
   <button type="button" role="tab" id="tab-shop" data-tab="shop" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg>쇼핑</button>
+  <button type="button" role="tab" id="tab-info" data-tab="info" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>정보</button>
 </div></div>
 
 <script src="vendor/leaflet.js"></script>
@@ -252,7 +322,7 @@ const days = [
   { id: 'd1', nav: '12/12', title: '12/12 (토)', sub: '',
     route: '공항 → 시즈오카역 → 미니스톱(ATM) → KOKO HOTEL → 오뎅거리 → 편의점 → 호텔',
     stops: [
-      { t: '16:05', h: '인천 → 시즈오카', n: '제주항공 7C1603 · 1시간 55분<br>🛫 16:05 출발 · 인천 국제공항 (ICN)<br>🛬 18:00 도착 · 후지산 시즈오카 공항 (FSZ)', b: [] },
+      { t: '16:05', h: '인천 → 시즈오카', n: '제주항공 7C1603 · 1시간 55분<br>🛫 16:05 출발 · 인천 국제공항 제1여객터미널 (T1)<br>🛬 18:00 도착 · 후지산 시즈오카 공항 (FSZ)', b: [] },
       { t: '18:00', h: '후지산 시즈오카 공항 도착', n: '3번 정류장으로 이동, 그 누구보다 빠르게 뛰기', b: [m('공항', '富士山静岡空港')] },
       { t: '19:00', h: '공항버스 → 시즈오카역', n: '시즈오카 공항 → 시즈오카역 (19:00 출발, 19:57 도착). 트래블월렛 카드로 결제할 수 있어요. 탈 때와 내릴 때 모두 카드를 단말기에 찍어야 해요.',
         b: [{label: '시내 가는 방법 (블로그)', href: 'https://blog.naver.com/arare_erara/224479221476', kind: 'sub'}] },
@@ -364,7 +434,7 @@ nav.innerHTML = [...days.map(d => [d.id, d.nav]), ['food', '맛집']].map(([id, 
 let html = '';
 
 days.forEach(d => {
-  html += `<section id="${d.id}"><h2>${d.title}${d.sub ? `<small>${d.sub}</small>` : ''}</h2><p class="route">${d.route}</p>` + mapSvg(d.id);
+  html += `<section id="${d.id}"><h2>${d.title}${d.sub ? `<small>${d.sub}</small>` : ''}</h2><div class="wx" id="wx-${d.id}" hidden></div><p class="route">${d.route}</p>` + mapSvg(d.id);
   if (d.drive) html += `<div class="drive">${link(d.drive.href, d.drive.label)}</div>`;
   html += `<div class="tl">` + d.stops.map((s, i) => (s.go ? `
     <div class="go"><div class="gl">${s.go.map(g => `<span class="gchip ${g[0]}"><span class="gm">${GO[g[0]]}${GOT[g[0]]}</span><span class="gv">${g[1]}</span></span>`).join('')}</div><div class="gn">${s.go.map(g => g[2] || '').filter(Boolean).join(' · ')}</div></div>` : '') + `
@@ -396,23 +466,63 @@ days.forEach(d => {
 html += `<section id="food"><h2>맛집 · 카페</h2><div class="card shops">` + cafes.map(o => `
   <div class="shop"><div><b>${o[0]}</b><span>${o[1]}</span></div>${link(M(o[2]), '지도')}</div>`).join('') + `</div></section>`;
 html += `<section id="shop"><h2>쇼핑</h2>
-  <div class="scats" id="scats"><button type="button" data-c="conv" aria-pressed="true">편의점</button><button type="button" data-c="donki" aria-pressed="false">돈키호테</button><button type="button" data-c="outlet" aria-pressed="false">아울렛</button></div>
+  <div class="scats" id="scats"><button type="button" data-c="conv" aria-pressed="true">편의점</button><button type="button" data-c="donki" aria-pressed="false">돈키호테</button><button type="button" data-c="kaldi" aria-pressed="false">칼디</button><button type="button" data-c="muji" aria-pressed="false">무지</button><button type="button" data-c="outlet" aria-pressed="false">아울렛</button><button type="button" data-c="duty" class="gray" aria-pressed="false">오프라인 면세점</button></div>
   <div class="spanel" id="sp-conv">
-    <div class="card mylist" id="mylist"></div>
     <div class="chips" id="chips"></div>
     <div class="grid" id="grid"></div>
-    <p class="note">메뉴 이름과 가격(세금 포함)은 사진 속 라벨 기준이에요. 매장과 시기에 따라 없을 수 있어요.</p>
   </div>
   <div class="spanel" id="sp-donki" hidden>
     <div class="card"><h3>돈키호테 UNY 후지추오점</h3><p class="note">12/13 18:30, 이온몰 다음 코스예요. 호텔에서 차로 5분. 〒416-0952 静岡県富士市青葉町625</p>
-      <div class="btns">${[m('돈키호테', '〒416-0952 静岡県富士市青葉町625 ドン・キホーテ UNY 富士中央店'), p('주차장', '〒416-0952 静岡県富士市青葉町625 駐車場')].map(btnHtml).join('')}</div></div>
+      <div class="btns">${[m('돈키호테', '〒416-0952 静岡県富士市青葉町625 ドン・キホーテ UNY 富士中央店')].map(btnHtml).join('')}</div></div>
+    <div class="grid" id="grid-donki"></div>
     <div class="card memo" data-key="shz-memo-donki"><b>돈키호테에서 살 것</b><form><input type="text" placeholder="사고 싶은 것 적기" maxlength="60"><button type="submit">추가</button></form><ul></ul></div>
+  </div>
+  <div class="spanel" id="sp-kaldi" hidden>
+    <div class="grid" id="grid-kaldi"></div>
+    <div class="card memo" data-key="shz-memo-kaldi"><b>칼디에서 살 것</b><form><input type="text" placeholder="사고 싶은 것 적기" maxlength="60"><button type="submit">추가</button></form><ul></ul></div>
+  </div>
+  <div class="spanel" id="sp-muji" hidden>
+    <div class="card"><h3>무인양품 (무지)</h3><p class="note">12/13 17:00 이온몰 후지미야 2F에 무인양품이 있어요.</p></div>
+    <div class="grid" id="grid-muji"></div>
+    <div class="card memo" data-key="shz-memo-muji"><b>무지에서 살 것</b><form><input type="text" placeholder="사고 싶은 것 적기" maxlength="60"><button type="submit">추가</button></form><ul></ul></div>
+  </div>
+  <div class="spanel" id="sp-duty" hidden>
+    <div class="card dl" id="dl-all"></div>
   </div>
   <div class="spanel" id="sp-outlet" hidden>
     <div class="card"><h3>고텐바 프리미엄 아울렛</h3><p class="note">12/14 11:40 도착, 14:30 출발. 시즈오카 반납 시간 때문에 시간을 지키세요. 御殿場市深沢1312</p>
       <div class="btns">${[m('아울렛', '御殿場プレミアム・アウトレット'), p('주차장', '御殿場プレミアム・アウトレット 駐車場')].map(btnHtml).join('')}</div></div>
     <div class="card memo" data-key="shz-memo-outlet"><b>아울렛에서 볼 것</b><form><input type="text" placeholder="브랜드나 사고 싶은 것 적기" maxlength="60"><button type="submit">추가</button></form><ul></ul></div>
   </div></section>`;
+
+html += `<section id="info" class="info"><h2>정보</h2>
+  <div class="card"><h3>Visit Japan Web</h3>
+    <p class="note">입국할 때와 면세 쇼핑할 때 QR이 필요해요.</p>
+    <div class="btns"><a class="btn" href="https://www.vjw.digital.go.jp/main/#/vjwpco001" target="_blank" rel="noopener">Visit Japan Web 열기</a></div>
+</div>
+  <div class="card tx"><h3>일본 면세 환급 방법</h3>
+    <p class="note">2026년 11월부터 매장에서 세금을 빼 주지 않아요. 세금 포함 가격으로 먼저 결제하고, 출국할 때 공항에서 환급 확인을 받아요.</p>
+    <div class="btns"><a class="btn" href="https://www.youtube.com/shorts/3MCIfw_tOew" target="_blank" rel="noopener">설명 영상 (유튜브)</a></div>
+    <div class="txs"><h4>쇼핑할 때</h4>
+      <ul><li>물건을 사면 <b>영수증을 꼭 챙겨요.</b></li>
+      <li>매장에서 안내하는 환급 서비스(Global Blue, Pie VAT 등)를 확인해요. 몰이나 백화점은 면세 카운터에서 따로 등록하기도 해요.</li>
+      <li>한 매장에서 하루 5,000엔(세전) 이상 사야 해요.</li></ul>
+      <img src="images/tx-0.jpg" alt="환급 서비스 앱 Global Blue, Pie VAT" loading="lazy"></div>
+    <div class="txs"><h4>공항 도착 전</h4>
+      <p>Visit Japan Web에서 <b>면세 구입 준비</b>를 선택해요.</p>
+      <ol><li><b>여권 얼굴 사진</b>: 여권 화면을 촬영해 등록해요.</li>
+      <li><b>상륙허가증 정보</b>: 입국심사 때 여권에 찍힌 도장의 QR을 스캔해요.</li></ol>
+      <img src="images/tx-1.jpg" alt="Visit Japan Web 면세 구입 준비 화면, 둘 다 등록완료" loading="lazy">
+      <img src="images/tx-4.jpg" alt="상륙허가증 QR 스캔" loading="lazy"></div>
+    <div class="txs"><h4>공항에 도착하면</h4>
+      <ol><li><b>공항 면세 Wi-Fi에 연결</b>해요. 꼭 필요해요. 와이파이 이름은 <code>Customs_WiFi_For_TaxRefund</code>예요.</li>
+      <li>Visit Japan Web에서 면세 내역을 확인하고 <b>'확인' 버튼</b>을 눌러요.</li>
+      <li><b>총 면세 금액 옆에 체크 표시</b>가 떴는지 확인해요.</li>
+      <li><b>택스 리펀 기계에 여권을 스캔</b>하면 끝이에요.</li></ol>
+      <img src="images/tx-5.jpg" alt="공항 면세 Wi-Fi 연결" loading="lazy">
+      <img src="images/tx-8.jpg" alt="총 면세 금액 옆 체크 표시" loading="lazy">
+      <img src="images/tx-9.jpg" alt="택스 리펀 기계" loading="lazy"></div>
+    <p class="note">12/15 출국 때는 체크인하기 전에 시즈오카 공항의 면세 확인 단말기 위치부터 찾으세요. 사진은 인천공항 기준이라, 단말기 모양은 다를 수 있어요.</p></div></section>`;
 
 const STORES = {fm: '패밀리마트', ls: '로손', se: '세븐일레븐'};
 const items = [
@@ -431,22 +541,40 @@ try { picked = new Set(JSON.parse(localStorage.getItem('shz-picked') || '[]')); 
 let filter = 'all';
 const yen = n => '¥' + n.toLocaleString('ja-JP');
 
+
+const GS = {dk: '돈키호테', kd: '칼디', mj: '무지'};
+const goods = [
+  {id: 'dk-tooth', c: 'donki', s: 'dk', n: '에비스 62번 칫솔', jp: 'EBiSU 幅広ヘッド 6列レギュラー ふつう', d: '헤드가 넓은 6열 레귤러 타입. 강도는 보통이에요. 패키지의 62번을 찾으세요.', img: 'dk-tooth.jpg'},
+  {id: 'dk-caramel', c: 'donki', s: 'dk', n: '모리나가 소금 카라멜', jp: '森永 塩キャラメル', d: '프랑스 로렌산 암염을 넣은 소금 카라멜 사탕.', img: 'dk-caramel.jpg'},
+  {id: 'dk-toilet', c: 'donki', s: 'dk', n: '고바야시 변기 탈취제', jp: '小林製薬 1滴消臭元 スウィートローズの香り', d: '한 방울로 냄새를 잡는 화장실 매너템. 스위트 로즈 향.', img: 'dk-toilet.jpg'},
+  {id: 'dk-biore', c: 'donki', s: 'dk', n: '비오레 UV 애슬리즘 선크림', jp: 'ビオレUV アスリズム プロテクトエッセンス SPF50+ PA++++', d: '땀과 물에 강한 에센스 타입 선크림. 평소 쓰던 클렌저로 지워져요.', img: 'dk-biore.jpg'},
+  {id: 'dk-cezanne', c: 'donki', s: 'dk', n: '세잔느 톤 필터 하이라이터 01', jp: 'CEZANNE トーンフィルターハイライト 01 フィルターベージュ', p: 693, d: '무펄 하이라이터. 입자가 곱고 브러시가 들어 있어 어디서든 간편해요.', img: 'dk-cezanne.jpg'},
+  {id: 'dk-acnes', c: 'donki', s: 'dk', n: '아크네스 메디컬 미스트', jp: 'メンソレータム アクネス メディカルミスト', d: '바디 트러블이 있는 분께 추천하는 미스트.', img: 'dk-acnes.jpg'},
+  {id: 'dk-cucumber', c: 'donki', s: 'dk', n: '오이탕탕이 소스', jp: '久原醤油 きゅうりのうまたれ ごま油入り 塩だれ 285g', p: 299, d: '참기름 넣은 소금 양념. 세금 포함 ¥323.', img: 'dk-cucumber.jpg'},
+  {id: 'dk-floss', c: 'donki', s: 'dk', n: '치간칫솔 SSS (1)', jp: 'GUM 歯間ブラシ SSS 20本入 / デンタルプロ 歯間ブラシ SSS', d: '초극세 타입 SSS 사이즈. 사이즈가 안 맞으면 환불·교환해 주는 제품도 있어요(일본 내 한정).', img: 'dk-floss.jpg'},
+  {id: 'dk-nail', c: 'donki', s: 'dk', n: '모이스트 네일 오일 (큐티클 오일)', jp: 'Moist Nail Oil アロマの香りでうるおうツヤ爪', p: 500, d: '아르간 오일 배합 펜 타입. 딸기, 시폰 밀크티, 유자 향이 있어요. 세금 포함 ¥550.', img: 'dk-nailoil.jpg'},
+  {id: 'dk-hair', c: 'donki', s: 'dk', n: '우루리스 프리미엄 세럼 헤어오일 [블랙]', jp: 'ululis Premium Water conc. Black Serum Hair Oil', p: 1650, d: '염색이나 잦은 고데기로 상한 손상모용. 다른 컬러도 있으니 내 스타일과 향을 골라요.', img: 'dk-hairoil.jpg'},
+  {id: 'kd-drip', c: 'kaldi', s: 'kd', n: '카페 칼디 드립백 커피', jp: 'カフェカルディ ドリップ', d: '', img: 'kd-drip.jpg', link: ['드립백 상세 설명 (블로그)', 'https://blog.naver.com/rond7/223335139465']},
+  {id: 'kd-orange', c: 'kaldi', s: 'kd', n: '오렌지 플레이버 커피', jp: 'PRIVATE CLUB ORANGE FLAVOUR COFFEE', d: '오렌지 향이 나는 커피.', img: 'kd-orange.jpg'},
+  {id: 'kd-chashu', c: 'kaldi', s: 'kd', n: '레인지 차슈 소스', jp: '焼豚はレンジで チャーシュー', d: '전자레인지로 8분 만에 차슈를 만들어요.', img: 'kd-chashu.jpg'},
+  {id: 'mj-whitetea', c: 'muji', s: 'mj', n: '룸 리프레시 스프레이 화이트티', jp: 'ルームリフレッシュスプレー ホワイトティー', d: '무인양품 룸 스프레이. 매장에 테스터가 있어요.', img: 'mj-whitetea.jpg'}
+];
+function goodsCard(i) {
+  return `<article class="item g"><img src="images/${i.img}" alt="${i.n}" loading="lazy">
+    <div class="body"><span class="store ${i.s}">${GS[i.s]}</span><h3>${i.n}</h3><span class="jp">${i.jp}</span>
+    ${i.p ? `<span class="price">${yen(i.p)}</span>` : ''}${i.d ? `<p class="desc">${i.d}</p>` : ''}
+    ${i.link ? `<a class="btn sub lk" href="${i.link[1]}" target="_blank" rel="noopener">${i.link[0]}</a>` : ''}</div></article>`;
+}
+
 function renderShop() {
+  ['donki', 'kaldi', 'muji'].forEach(c => { const g = document.getElementById('grid-' + c); if (g) g.innerHTML = goods.filter(x => x.c === c).map(goodsCard).join(''); });
   document.getElementById('chips').innerHTML = [['all', '전체'], ...Object.entries(STORES)].map(([k, t]) =>
     `<button type="button" class="chip" data-f="${k}" aria-pressed="${filter === k}">${t}</button>`).join('');
   document.getElementById('grid').innerHTML = items.filter(i => filter === 'all' || i.s === filter).map(i => {
-    const on = picked.has(i.id);
-    return `<article class="item${on ? ' on' : ''}"><img src="images/${i.img}" alt="${i.n}" loading="lazy">
+    return `<article class="item"><img src="images/${i.img}" alt="${i.n}" loading="lazy">
       <div class="body"><span class="store ${i.s}">${STORES[i.s]}</span><h3>${i.n}</h3><span class="jp">${i.jp}</span>
-      <span class="price">${i.p ? yen(i.p) : '가격 미확인'}</span><p class="desc">${i.d}</p>
-      <button type="button" class="pick" data-id="${i.id}" aria-pressed="${on}">${on ? '담았어요' : '리스트에 담기'}</button></div></article>`;
+      <span class="price">${i.p ? yen(i.p) : '가격 미확인'}</span><p class="desc">${i.d}</p></div></article>`;
   }).join('');
-  const sel = items.filter(i => picked.has(i.id));
-  const total = sel.reduce((a, i) => a + (i.p || 0), 0);
-  const unknown = sel.filter(i => !i.p).length;
-  document.getElementById('mylist').innerHTML = sel.length
-    ? `<b>내 쇼핑 리스트 ${sel.length}개</b><ul>${sel.map(i => `<li>${STORES[i.s]} · ${i.n}</li>`).join('')}</ul><span class="sum">합계 ${yen(total)}${unknown ? ` (가격 미확인 ${unknown}개 제외)` : ''}</span>`
-    : `<b>내 쇼핑 리스트</b><span class="sum">마음에 드는 메뉴를 담아 보세요.</span>`;
 }
 
 app.innerHTML = html;
@@ -468,17 +596,56 @@ function placeChips() {
 
 function renderMemo(box) {
   const key = box.dataset.key; let list = [];
-  try { list = JSON.parse(localStorage.getItem(key) || '[]'); } catch (err) {}
+  let raw = null; try { raw = localStorage.getItem(key); } catch (err) {}
+  if (raw === null && box.dataset.def) { try { list = JSON.parse(box.dataset.def).map(t => ({t, d: false})); } catch (err) {} }
+  else { try { list = JSON.parse(raw || '[]'); } catch (err) {} }
   box._list = list;
   box.querySelector('ul').innerHTML = list.map((it, i) => `<li class="${it.d ? 'done' : ''}"><label><input type="checkbox" data-i="${i}" ${it.d ? 'checked' : ''}><span>${it.t.replace(/</g, '&lt;')}</span></label><button type="button" data-del="${i}" aria-label="삭제">×</button></li>`).join('');
 }
 function saveMemo(box) { try { localStorage.setItem(box.dataset.key, JSON.stringify(box._list)); } catch (err) {} renderMemo(box); }
 document.querySelectorAll('.memo').forEach(renderMemo);
+const DUTY = [
+  ['디올', [['루즈 포에버 스틱 458 포에버 파리', 'dl-mom-0'], ['루즈 디올 458 파리 사틴', 'dl-mom-1'], ['028 액트리스 사틴', 'dl-mom-2']]],
+  ['샤넬', [['루쥬 코코 104 마드모아젤', 'dl-mom-3'], ['르 루쥬 듀오 울트라 뜨뉘', 'dl-me-0']]],
+  ['버버리', [['키세스 93 로즈우드', 'dl-mom-4']]],
+  ['에르메스', [['루즈 에르메스 48 로즈 부아제 새틴', 'dl-mom-5']]],
+  ['딥디크', [['고체 향수', 'dl-me-1']]]
+];
+let dutyState = {};
+try { dutyState = JSON.parse(localStorage.getItem('shz-duty') || '{}'); } catch (err) {}
+Object.values(dutyState).forEach(st => { if (st.m) { (st.n = st.n || []).push(st.m); } delete st.m; });
+function renderDuty() {
+  document.getElementById('dl-all').innerHTML = DUTY.map(([brand, list]) => `<div class="dg">${brand}</div>` + list.map(([name, k]) => {
+    const st = dutyState[k] || {};
+    return `<div class="dr" data-k="${k}"><div class="dn"><b>${name}</b></div>
+      ${(st.n || []).length ? `<ul class="dnl">${st.n.map((t, i) => `<li><span>${t.replace(/</g, '&lt;')}</span><button type="button" class="x" data-i="${i}" aria-label="메모 삭제">×</button></li>`).join('')}</ul>` : ''}
+      <div class="dmr"><input type="text" class="dm" aria-label="${brand} ${name} 메모" maxlength="120"><button type="button" class="sv">저장</button></div></div>`;
+  }).join('')).join('');
+}
+renderDuty();
+function saveDuty() { try { localStorage.setItem('shz-duty', JSON.stringify(dutyState)); } catch (err) {} }
+const dutyEl = document.getElementById('sp-duty');
+function addNote(row) {
+  const inp = row.querySelector('.dm'), t = inp.value.trim(); if (!t) return;
+  const st = dutyState[row.dataset.k] = dutyState[row.dataset.k] || {};
+  (st.n = st.n || []).push(t); saveDuty(); renderDuty();
+  const nr = dutyEl.querySelector(`.dr[data-k="${row.dataset.k}"] .dm`); if (nr) nr.focus();
+}
+dutyEl.addEventListener('click', ev => {
+  const row = ev.target.closest('.dr'); if (!row) return;
+  if (ev.target.closest('button.sv')) { addNote(row); return; }
+  const x = ev.target.closest('button.x');
+  if (x) { const st = dutyState[row.dataset.k]; st.n.splice(Number(x.dataset.i), 1); saveDuty(); renderDuty(); }
+});
+dutyEl.addEventListener('keydown', ev => {
+  if (ev.key !== 'Enter' || !ev.target.classList.contains('dm') || ev.isComposing) return;
+  ev.preventDefault(); addNote(ev.target.closest('.dr'));
+});
 document.getElementById('shop').addEventListener('click', ev => {
   const c = ev.target.closest('#scats button');
   if (c) {
     document.querySelectorAll('#scats button').forEach(b => b.setAttribute('aria-pressed', String(b === c)));
-    ['conv', 'donki', 'outlet'].forEach(k => { document.getElementById('sp-' + k).hidden = k !== c.dataset.c; });
+    ['conv', 'donki', 'kaldi', 'muji', 'outlet', 'duty'].forEach(k => { document.getElementById('sp-' + k).hidden = k !== c.dataset.c; });
     return;
   }
   const del = ev.target.closest('[data-del]');
@@ -494,18 +661,59 @@ document.getElementById('shop').addEventListener('submit', ev => {
   const inp = f.querySelector('input'), t = inp.value.trim(); if (!t) return;
   const box = f.closest('.memo'); box._list.push({t, d: false}); inp.value = ''; saveMemo(box);
 });
+
 function setTab(t, top) {
-  const shop = t === 'shop';
-  document.querySelectorAll('#app > section').forEach(sec => { sec.hidden = (sec.id === 'shop') !== shop; });
-  document.querySelector('nav').hidden = shop;
+  document.querySelectorAll('#app > section').forEach(sec => { sec.hidden = (sec.id === 'shop' ? 'shop' : sec.id === 'info' ? 'info' : 'plan') !== t; });
+  document.querySelector('nav').hidden = t !== 'plan';
   document.querySelectorAll('.tabbar button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
   document.documentElement.dataset.tab = t;
+  if (typeof applyFx === 'function') applyFx();
   if (top !== false) window.scrollTo(0, 0);
-  if (!shop) { placeChips(); if (window.shzMap) setTimeout(() => window.shzMap.invalidateSize(), 50); }
-  try { history.replaceState(null, '', shop ? '#shop' : location.pathname + location.search); } catch (err) {}
+  if (t === 'plan') { placeChips(); if (window.shzMap) setTimeout(() => window.shzMap.invalidateSize(), 50); }
+  try { history.replaceState(null, '', t !== 'plan' ? '#' + t : location.pathname + location.search); } catch (err) {}
 }
+
+const STRIP = 72;
+function setHH() { document.documentElement.style.setProperty('--hh', document.querySelector('header').offsetHeight + 'px'); }
+setHH(); window.addEventListener('resize', setHH); window.addEventListener('load', setHH); if (document.fonts) document.fonts.ready.then(setHH);
+const DAYDATE = {d1: '2026-12-12', d2: '2026-12-13', d3: '2026-12-14', d4: '2026-12-15'};
+const WXI = c => c === 0 ? ['☀️', '맑음', 'clear'] : c === 1 ? ['🌤️', '대체로 맑음', 'clear'] : c === 2 ? ['⛅', '구름 조금', 'cloud'] : c === 3 ? ['☁️', '흐림', 'cloud'] : c <= 48 ? ['🌫️', '안개', 'cloud'] : c <= 57 ? ['🌦️', '이슬비', 'rain'] : c <= 67 ? ['🌧️', '비', 'rain'] : c <= 77 ? ['❄️', '눈', 'snow'] : c <= 82 ? ['🌦️', '소나기', 'rain'] : c <= 86 ? ['🌨️', '눈', 'snow'] : ['⛈️', '뇌우', 'rain'];
+let WX = {};
+function applyWxChips() {
+  days.forEach(d => {
+    const w = WX[DAYDATE[d.id]], el = document.getElementById('wx-' + d.id);
+    if (!w || !el) return;
+    const [ic, lb] = WXI(w.c);
+    el.innerHTML = `<span class="wi">${ic}</span><b>${lb}</b><span>${Math.round(w.max)}° / ${Math.round(w.min)}°</span><span class="rp">강수 ${w.p}%</span>`;
+    el.hidden = false;
+  });
+  applyFx();
+}
+function activeDayId() {
+  if (document.documentElement.dataset.tab !== 'plan') return days[0].id;
+  const off = (document.querySelector('nav').offsetHeight + STRIP) + 60;
+  let cur = days[0].id;
+  days.forEach(d => { if (document.getElementById(d.id).getBoundingClientRect().top <= off) cur = d.id; });
+  return cur;
+}
+function applyFx() {
+  const w = WX[DAYDATE[activeDayId()]];
+  const kind = w ? WXI(w.c)[2] : 'clear';
+  document.querySelector('header').dataset.wx = kind;
+  document.documentElement.dataset.fx = kind === 'rain' && document.documentElement.dataset.tab === 'plan' ? 'rain' : '';
+}
+(function loadWx() {
+  try { const c = JSON.parse(sessionStorage.getItem('shz-wx') || 'null'); if (c && Date.now() - c.t < 30 * 60 * 1000) { WX = c.d; applyWxChips(); return; } } catch (err) {}
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=34.9756&longitude=138.3828&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&start_date=2026-12-12&end_date=2026-12-15')
+    .then(r => r.json()).then(j => {
+      const o = {}; j.daily.time.forEach((t, i) => { o[t] = {c: j.daily.weather_code[i], max: j.daily.temperature_2m_max[i], min: j.daily.temperature_2m_min[i], p: j.daily.precipitation_probability_max[i]}; });
+      WX = o; try { sessionStorage.setItem('shz-wx', JSON.stringify({t: Date.now(), d: o})); } catch (err) {}
+      applyWxChips();
+    }).catch(() => {});
+})();
+window.addEventListener('scroll', () => { requestAnimationFrame(applyFx); }, {passive: true});
 document.querySelector('.tabbar').addEventListener('click', ev => { const b = ev.target.closest('button[data-tab]'); if (b) setTab(b.dataset.tab); });
-setTab(location.hash === '#shop' ? 'shop' : 'plan', false);
+setTab(location.hash === '#shop' ? 'shop' : location.hash === '#info' ? 'info' : 'plan', false);
 placeChips();
 window.addEventListener('load', placeChips);
 window.addEventListener('resize', placeChips);
@@ -524,13 +732,6 @@ app.addEventListener('click', ev => {
   }
   const c = ev.target.closest('.chip');
   if (c) { filter = c.dataset.f; renderShop(); return; }
-  const k = ev.target.closest('.pick');
-  if (k) {
-    const id = k.dataset.id;
-    if (picked.has(id)) picked.delete(id); else picked.add(id);
-    try { localStorage.setItem('shz-picked', JSON.stringify([...picked])); } catch (err) {}
-    renderShop();
-  }
 });
 app.addEventListener('click', ev => {
   const b = ev.target.closest('.copy');
@@ -549,7 +750,7 @@ if (LIVE) {
   const layer = L.layerGroup().addTo(map);
   map.on('zoomend', () => box.classList.toggle('zlo', map.getZoom() < 12));
   let markers = {}, curDay = null;
-  const setPad = () => { document.documentElement.style.scrollPaddingTop = (document.querySelector('nav').offsetHeight + 8) + 'px'; };
+  const setPad = () => { document.documentElement.style.scrollPaddingTop = ((document.querySelector('nav').offsetHeight + STRIP) + 8) + 'px'; };
   function showDay(id) {
     if (curDay === id) return;
     curDay = id; layer.clearLayers(); markers = {};
@@ -579,8 +780,8 @@ if (LIVE) {
     o.mk.openTooltip();
   }
   function onScroll() {
-    if (document.documentElement.dataset.tab === 'shop') return;
-    const off = document.querySelector('nav').offsetHeight + 60;
+    if (document.documentElement.dataset.tab !== 'plan') return;
+    const off = (document.querySelector('nav').offsetHeight + STRIP) + 60;
     let cur = days[0].id;
     days.forEach(d => { if (document.getElementById(d.id).getBoundingClientRect().top <= off) cur = d.id; });
     showDay(cur);
