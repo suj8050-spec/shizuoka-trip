@@ -230,10 +230,10 @@ footer{padding-bottom:96px}
 .dnl li button{flex:0 0 auto;border:0;background:transparent;color:var(--sub);font-size:19px;line-height:1;min-width:30px;min-height:28px;cursor:pointer}.dr .dm::placeholder{color:var(--sub);opacity:.8}
 header{overflow:hidden}
 .wxfx{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .6s}
-.rainfx{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:0;transition:opacity .6s;background-image:linear-gradient(105deg,transparent 46%,rgba(120,145,180,.5) 49%,transparent 52%),linear-gradient(105deg,transparent 46%,rgba(120,145,180,.38) 49%,transparent 52%);background-size:60px 90px,38px 64px;animation:rainfall .7s linear infinite}
+.rainfx{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:0;transition:opacity .6s;background-image:linear-gradient(105deg,transparent 48.6%,rgba(120,145,180,.55) 49%,transparent 49.5%),linear-gradient(105deg,transparent 48.6%,rgba(120,145,180,.42) 49%,transparent 49.5%);background-size:60px 90px,38px 64px;animation:rainfall .7s linear infinite}
 @keyframes rainfall{from{background-position:0 0,0 0}to{background-position:-24px 180px,-14px 128px}}
 html[data-fx="rain"] .rainfx{opacity:.28}
-header[data-wx="rain"] .wxfx{opacity:1;background-image:linear-gradient(105deg,transparent 46%,rgba(255,255,255,.75) 49%,transparent 52%),linear-gradient(105deg,transparent 46%,rgba(255,255,255,.5) 49%,transparent 52%);background-size:46px 70px,28px 46px;animation:rainfall .55s linear infinite}
+header[data-wx="rain"] .wxfx{opacity:1;background-image:linear-gradient(105deg,transparent 48.5%,rgba(255,255,255,.8) 49%,transparent 49.6%),linear-gradient(105deg,transparent 48.5%,rgba(255,255,255,.55) 49%,transparent 49.6%);background-size:46px 70px,28px 46px;animation:rainfall .55s linear infinite}
 header[data-wx="snow"] .wxfx{opacity:1;background-image:radial-gradient(circle,#fff 0 2px,transparent 3px),radial-gradient(circle,#fff 0 1.5px,transparent 2.5px);background-size:48px 52px,31px 37px;animation:snowfall 4s linear infinite}
 @keyframes snowfall{from{background-position:0 0,0 0}to{background-position:14px 104px,-10px 74px}}
 header[data-wx="cloud"]{--sky1:#b4c3d6;--sky2:#eef0f3;--hero-ink:#1d3350;--hero-sub:#3f5878;--sun:rgba(255,255,255,0);--mt:#6f86b0;--cloud:#ffffff}
@@ -501,8 +501,6 @@ html += `<section id="shop">
     <div class="grid" id="grid"></div>
   </div>
   <div class="spanel" id="sp-donki" hidden>
-    <div class="card"><h3>돈키호테 UNY 후지추오점</h3><p class="note">12/13 18:30, 이온몰 다음 코스예요. 호텔에서 차로 5분. 〒416-0952 静岡県富士市青葉町625</p>
-      <div class="btns">${[m('돈키호테', '〒416-0952 静岡県富士市青葉町625 ドン・キホーテ UNY 富士中央店')].map(btnHtml).join('')}</div></div>
     <div class="grid" id="grid-donki"></div>
     <div class="card memo" data-key="shz-memo-donki"><b>돈키호테에서 살 것</b><form><input type="text" placeholder="사고 싶은 것 적기" maxlength="60"><button type="submit">추가</button></form><ul></ul></div>
   </div>
@@ -511,7 +509,6 @@ html += `<section id="shop">
     <div class="card memo" data-key="shz-memo-kaldi"><b>칼디에서 살 것</b><form><input type="text" placeholder="사고 싶은 것 적기" maxlength="60"><button type="submit">추가</button></form><ul></ul></div>
   </div>
   <div class="spanel" id="sp-muji" hidden>
-    <div class="card"><h3>무인양품 (무지)</h3><p class="note">12/13 17:00 이온몰 후지미야 2F에 무인양품이 있어요.</p></div>
     <div class="grid" id="grid-muji"></div>
     <div class="card memo" data-key="shz-memo-muji"><b>무지에서 살 것</b><form><input type="text" placeholder="사고 싶은 것 적기" maxlength="60"><button type="submit">추가</button></form><ul></ul></div>
   </div>
@@ -519,8 +516,6 @@ html += `<section id="shop">
     <div class="card dl" id="dl-all"></div>
   </div>
   <div class="spanel" id="sp-outlet" hidden>
-    <div class="card"><h3>고텐바 프리미엄 아울렛</h3><p class="note">12/14 11:40 도착, 14:30 출발. 시즈오카 반납 시간 때문에 시간을 지키세요. 御殿場市深沢1312</p>
-      <div class="btns">${[m('아울렛', '御殿場プレミアム・アウトレット'), p('주차장', '御殿場プレミアム・アウトレット 駐車場')].map(btnHtml).join('')}</div></div>
     <div class="card memo" data-key="shz-memo-outlet"><b>아울렛에서 볼 것</b><form><input type="text" placeholder="브랜드나 사고 싶은 것 적기" maxlength="60"><button type="submit">추가</button></form><ul></ul></div>
   </div></section>`;
 
@@ -823,6 +818,7 @@ if (LIVE) {
   setPad(); window.addEventListener('resize', () => { setPad(); map.invalidateSize(); });
   showDay('d1'); setTimeout(() => { map.invalidateSize(); setPad(); }, 200);
 }
+if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === '127.0.0.1') { navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { window.addEventListener('load', () => setTimeout(() => { document.querySelectorAll('img').forEach(im => { const u = im.getAttribute('src'); if (u && !u.startsWith('data:')) fetch(u).catch(() => {}); }); }, 2500)); if (document.readyState === 'complete') setTimeout(() => { document.querySelectorAll('img').forEach(im => { const u = im.getAttribute('src'); if (u && !u.startsWith('data:')) fetch(u).catch(() => {}); }); }, 2500); }).catch(() => {}); }
 </script>
 </body>
 </html>
